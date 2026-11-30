@@ -94,7 +94,7 @@ button{font:inherit;cursor:pointer}
 
 .pw.out{background:transparent!important;backdrop-filter:none!important}
 .pw.out .pw-card{animation:pwWipe .55s cubic-bezier(.6,0,.4,1) forwards}
-@keyframes pwWipe{from{clip-path:inset(0 0 0 0)}to{clip-path:inset(100% 0 0 0);transform:translateY(24px)}}
+@keyframes pwWipe{from{clip-path:inset(0 0 0 0)}to{clip-path:inset(100% 0 0 0)}}
 @keyframes pwBgOut{70%{opacity:1}to{opacity:0}}
 @media(min-width:900px){.pw-l h2{font-size:clamp(30px,2.7vw,46px)!important;line-height:1.08}.pw-card{grid-template-columns:minmax(340px,1fr) 1.55fr!important}}
 /* ship in a bottle note */
@@ -814,7 +814,11 @@ function open(key){const p=PW[key];if(!p)return;last=document.activeElement;
 function close(){if(dlg.hidden||dlg.classList.contains('out'))return;
   const done=()=>{dlg.classList.remove('out');dlg.hidden=true;document.body.style.overflow='';document.getElementById('pwE').innerHTML='';last&&last.focus()};
   if(matchMedia('(prefers-reduced-motion: reduce)').matches)return done();
-  dlg.classList.add('out');setTimeout(done,560)}
+  const r=dlg.querySelector('.pw-card').getBoundingClientRect(),rope=document.createElement('div');rope.className='roll';
+  Object.assign(rope.style,{zIndex:71,left:r.left+'px',right:'auto',width:r.width+'px'});document.body.appendChild(rope);
+  rope.animate([{transform:`translateY(${r.top-14}px)`},{transform:`translateY(${r.bottom-14}px)`}],{duration:550,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+  rope.animate([{backgroundPositionX:'0px'},{backgroundPositionX:`${(r.height*.6).toFixed(0)}px`}],{duration:550,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+  dlg.classList.add('out');setTimeout(()=>{rope.remove();done()},560)}
 document.querySelectorAll('[data-pw]').forEach(b=>b.addEventListener('click',()=>open(b.dataset.pw)));
 dlg.querySelector('.pw-x').addEventListener('click',close);
 dlg.addEventListener('click',e=>{if(e.target===dlg)close();const l=e.target.closest('.load');if(l){l.parentElement.innerHTML=`<iframe src="${l.dataset.src}" title="Live site" loading="lazy"></iframe>`}});
