@@ -91,6 +91,12 @@ button{font:inherit;cursor:pointer}
  .pw-r .pw-embed{flex:1;aspect-ratio:auto;min-height:0}
  .pw-x{top:24px;right:28px;width:56px;height:56px;z-index:2}
 }
+
+.pw.out{background:transparent!important;backdrop-filter:none!important}
+.pw.out .pw-card{animation:pwWipe .55s cubic-bezier(.6,0,.4,1) forwards}
+@keyframes pwWipe{from{clip-path:inset(0 0 0 0)}to{clip-path:inset(100% 0 0 0);transform:translateY(24px)}}
+@keyframes pwBgOut{70%{opacity:1}to{opacity:0}}
+@media(min-width:900px){.pw-l h2{font-size:clamp(30px,2.7vw,46px)!important;line-height:1.08}.pw-card{grid-template-columns:minmax(340px,1fr) 1.55fr!important}}
 /* ship in a bottle note */
 .bottle{margin:clamp(40px,6vw,72px) auto 0;max-width:640px;text-align:center;display:grid;justify-items:center;gap:6px}
 .btl{width:min(360px,86vw);height:auto;animation:bob 5s ease-in-out infinite;transform-origin:50% 80%;overflow:visible}
@@ -805,7 +811,10 @@ function open(key){const p=PW[key];if(!p)return;last=document.activeElement;
   document.getElementById('pwE').innerHTML=p.e;
   document.getElementById('pwA').innerHTML=p.a.map(([u,l])=>`<a class="btn solid" href="${u}" target="_blank" rel="noopener">${l}</a>`).join('');
   dlg.hidden=false;document.body.style.overflow='hidden';dlg.querySelector('.pw-card').scrollTop=0;dlg.querySelector('.pw-x').focus()}
-function close(){if(dlg.hidden)return;dlg.hidden=true;document.body.style.overflow='';document.getElementById('pwE').innerHTML='';last&&last.focus()}
+function close(){if(dlg.hidden||dlg.classList.contains('out'))return;
+  const done=()=>{dlg.classList.remove('out');dlg.hidden=true;document.body.style.overflow='';document.getElementById('pwE').innerHTML='';last&&last.focus()};
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return done();
+  dlg.classList.add('out');setTimeout(done,560)}
 document.querySelectorAll('[data-pw]').forEach(b=>b.addEventListener('click',()=>open(b.dataset.pw)));
 dlg.querySelector('.pw-x').addEventListener('click',close);
 dlg.addEventListener('click',e=>{if(e.target===dlg)close();const l=e.target.closest('.load');if(l){l.parentElement.innerHTML=`<iframe src="${l.dataset.src}" title="Live site" loading="lazy"></iframe>`}});
