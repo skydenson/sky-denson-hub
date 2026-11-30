@@ -76,6 +76,20 @@ button{font:inherit;cursor:pointer}
 .pw-act{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;margin-top:18px}
 .pw-act .btn{border-color:#b08d57;color:light-dark(#1f3a5f,#efe4cc)}.pw-act .btn.solid{background:#b08d57;border-color:#b08d57;color:#152841}
 @media(max-width:620px){.pw{padding:8px}.pw-card{padding:20px;border-width:6px;box-shadow:0 0 0 6px #b08d57,0 0 0 7px #4a361c,0 30px 60px -20px #000a}.pw-embed{aspect-ratio:3/4}}
+
+@media(min-width:900px){
+ .pw{padding:0;place-items:stretch;background:#071224;backdrop-filter:none}
+ .pw-card{width:100%;max-height:none;height:100vh;border-radius:0;border:0;box-shadow:none;overflow:hidden;display:grid;grid-template-columns:minmax(320px,.85fr) 1.6fr;gap:clamp(28px,4vw,64px);padding:clamp(36px,5vw,72px) clamp(32px,5vw,80px);animation:pwPage .5s cubic-bezier(.2,.8,.3,1)}
+ @keyframes pwPage{from{opacity:0;transform:translateY(24px)}}
+ .pw-l{align-self:center;overflow:auto;max-height:100%}
+ .pw-l h2{font-size:clamp(34px,3.6vw,56px)}
+ .pw-l .pw-d{font-size:clamp(16px,1.25vw,19px)}
+ .pw-act{justify-content:flex-start;margin-top:26px}
+ .pw-r{min-height:0;display:flex}
+ .pw-r .pw-win{flex:1;display:flex;flex-direction:column;min-height:0}
+ .pw-r .pw-embed{flex:1;aspect-ratio:auto;min-height:0}
+ .pw-x{top:24px;right:28px;width:56px;height:56px;z-index:2}
+}
 /* ship in a bottle note */
 .bottle{margin:clamp(40px,6vw,72px) auto 0;max-width:640px;text-align:center;display:grid;justify-items:center;gap:6px}
 .btl{width:min(360px,86vw);height:auto;animation:bob 5s ease-in-out infinite;transform-origin:50% 80%;overflow:visible}
@@ -502,12 +516,12 @@ a.pc-line:hover{color:#8a6b3c}
 <div class="pw" id="pw" role="dialog" aria-modal="true" aria-labelledby="pwT" hidden>
   <div class="pw-card">
     <button type="button" class="pw-x" aria-label="Close"><svg viewBox="-22 -22 44 44" aria-hidden="true"><path d="M10.00 0.00L17.00 0.00"/><circle cx="18.60" cy="0.00" r="2"/><path d="M7.07 7.07L12.02 12.02"/><circle cx="13.15" cy="13.15" r="2"/><path d="M0.00 10.00L0.00 17.00"/><circle cx="0.00" cy="18.60" r="2"/><path d="M-7.07 7.07L-12.02 12.02"/><circle cx="-13.15" cy="13.15" r="2"/><path d="M-10.00 0.00L-17.00 0.00"/><circle cx="-18.60" cy="0.00" r="2"/><path d="M-7.07 -7.07L-12.02 -12.02"/><circle cx="-13.15" cy="-13.15" r="2"/><path d="M-0.00 -10.00L-0.00 -17.00"/><circle cx="-0.00" cy="-18.60" r="2"/><path d="M7.07 -7.07L12.02 -12.02"/><circle cx="13.15" cy="-13.15" r="2"/><circle r="12" fill="none" stroke-width="2.4"/><path d="M-5 -5L5 5M5 -5L-5 5" stroke-width="2.4"/></svg></button>
-    <p class="pw-k"><span id="pwK"></span></p>
+    <div class="pw-l"><p class="pw-k"><span id="pwK"></span></p>
     <h2 id="pwT"></h2>
     <div class="pw-rope" aria-hidden="true"></div>
     <p class="pw-d" id="pwD"></p>
-    <div class="win browser pw-win" data-noport><div class="chrome"><span class="dots"><i></i><i></i><i></i></span><span class="url" id="pwU"></span></div><div class="pw-embed" id="pwE"></div></div>
-    <div class="pw-act" id="pwA"></div>
+    <div class="pw-act" id="pwA"></div></div>
+    <div class="pw-r"><div class="win browser pw-win" data-noport><div class="chrome"><span class="dots"><i></i><i></i><i></i></span><span class="url" id="pwU"></span></div><div class="pw-embed" id="pwE"></div></div></div>
   </div>
 </div>
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mt">
