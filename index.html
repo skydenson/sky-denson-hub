@@ -80,7 +80,10 @@ button{font:inherit;cursor:pointer}
 
 @media(min-width:900px){
  .pw{padding:0;place-items:stretch;background:#071224;backdrop-filter:none}
- .pw-card{width:100%;max-height:none;height:100vh;border-radius:0;border:0;box-shadow:none;overflow:hidden;display:grid;grid-template-columns:minmax(320px,.85fr) 1.6fr;gap:clamp(28px,4vw,64px);padding:clamp(22px,2.6vh,32px) clamp(100px,7vw,120px) clamp(22px,2.6vh,32px) clamp(32px,5vw,80px);animation:pwPage .5s cubic-bezier(.2,.8,.3,1)}
+ .pw-card{width:100%;max-height:none;height:100vh;border-radius:0;border:0;box-shadow:none;overflow:auto;display:block;padding:0;animation:pwPage .5s cubic-bezier(.2,.8,.3,1)}
+ .pw-top{height:100vh;box-sizing:border-box;display:grid;grid-template-columns:minmax(320px,.85fr) 1.6fr;gap:clamp(28px,4vw,64px);padding:clamp(22px,2.6vh,32px) clamp(100px,7vw,120px) clamp(22px,2.6vh,32px) clamp(32px,5vw,80px)}
+ .pw .pw-more{padding:clamp(40px,6vh,72px) clamp(100px,7vw,120px) 80px clamp(32px,5vw,80px)}
+ .pw-x{position:fixed!important}
  @keyframes pwPage{from{opacity:0;transform:translateY(24px)}}
  .pw-l{align-self:center;overflow:auto;max-height:100%}
  .pw-l h2{font-size:clamp(34px,3.6vw,56px)}
@@ -96,30 +99,32 @@ button{font:inherit;cursor:pointer}
 .pw.out .pw-card{animation:pwWipe .55s cubic-bezier(.6,0,.4,1) forwards}
 @keyframes pwWipe{from{clip-path:inset(0 0 0 0)}to{clip-path:inset(100% 0 0 0)}}
 @keyframes pwBgOut{70%{opacity:1}to{opacity:0}}
-@media(min-width:900px){.pw-l h2{font-size:clamp(30px,2.7vw,46px)!important;line-height:1.08}.pw-card{grid-template-columns:minmax(340px,1fr) 1.55fr!important}}
+@media(min-width:900px){.pw-l h2{font-size:clamp(30px,2.7vw,46px)!important;line-height:1.08}.pw-top{grid-template-columns:minmax(340px,1fr) 1.55fr!important}}
 
 .pw.wide .pw-embed{aspect-ratio:1536/695;background:#cfe4ea}
 .pw-ba{position:absolute!important;inset:0;aspect-ratio:auto!important}
 @media(min-width:900px){
- .pw.wide .pw-card{grid-template-columns:minmax(300px,.7fr) 1.9fr!important}
+ .pw.wide .pw-top{grid-template-columns:minmax(300px,.7fr) 1.9fr!important}
  .pw.wide .pw-r{align-items:center}
  .pw.wide .pw-r .pw-win{flex:1;flex-direction:column}
  .pw.wide .pw-r .pw-embed{flex:none;aspect-ratio:1536/695}
 }
 
 /* project cards */
-.cards{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(14px,1.6vw,22px)}
-.card{all:unset;box-sizing:border-box;position:relative;display:block;height:clamp(240px,24vw,340px);border-radius:12px;overflow:hidden;cursor:pointer;background:#0b1830;box-shadow:0 0 0 2px #b08d57,0 16px 30px -18px #000c;transition:transform .35s cubic-bezier(.2,.8,.3,1),box-shadow .35s}
-.card:nth-child(4n+1),.card:nth-child(4n+4){grid-column:span 7}.card:nth-child(4n+2),.card:nth-child(4n+3){grid-column:span 5}
-.card:last-child:nth-child(4n+3){grid-column:span 12}
-.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.8,.3,1)}
-.card:hover,.card:focus-visible{transform:translateY(-4px);box-shadow:0 0 0 3px #d9c08c,0 24px 40px -18px #000d}
-.card:hover img,.card:focus-visible img{transform:scale(1.04)}
-.cb{position:absolute;top:12px;left:12px;padding:4px 11px;border-radius:7px;background:#efe4cc;color:#1f3a5f;font:500 14px Fraunces,Georgia,serif;box-shadow:0 2px 6px #0004}
-.cl{position:absolute;left:12px;bottom:12px;max-width:calc(100% - 24px);padding:9px 14px 10px;border-radius:9px;background:#efe4cc;color:#1f3a5f;box-shadow:0 4px 14px #0005;display:grid;gap:2px}
-.cl b{font:500 clamp(20px,2vw,30px)/1.08 Fraunces,Georgia,serif}
-.cl small{font-size:clamp(13px,1.05vw,15px);color:#41597a}
-@media(max-width:760px){.card,.card:nth-child(n){grid-column:span 12;height:230px}}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(36px,4vw,56px) clamp(28px,3.4vw,48px)}
+.pcard{all:unset;box-sizing:border-box;display:block;cursor:pointer;min-width:0}
+.pcard .win{transition:transform .35s cubic-bezier(.2,.8,.3,1),box-shadow .35s}
+.pcard .cimg{aspect-ratio:1.9;overflow:hidden;background:#0b1830}
+.pcard .cimg img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s cubic-bezier(.2,.8,.3,1)}
+.pcard:hover .win,.pcard:focus-visible .win{transform:translateY(-5px)}
+.pcard:hover .cimg img,.pcard:focus-visible .cimg img{transform:scale(1.03)}
+.pcard .cl{display:grid;gap:4px;margin:16px 4px 0}
+.pcard .cl b{font:500 clamp(22px,1.9vw,28px)/1.15 Fraunces,Georgia,serif;color:light-dark(#1f3a5f,#c6dcf6)}
+.pcard .cl small{font-size:15px;color:var(--mute)}
+.pcard:hover .cl b{color:var(--brass)}
+@media(max-width:760px){.cards{grid-template-columns:1fr}}
+.pw-more{padding:28px 0 8px}
+.pw-more h3{font:500 clamp(26px,2.4vw,36px) Fraunces,Georgia,serif;color:light-dark(#1f3a5f,#c6dcf6);margin:0 0 22px}
 .pw-mount{width:100%;align-self:center}
 /* ship in a bottle note */
 .bottle{margin:clamp(40px,6vw,72px) auto 0;max-width:640px;text-align:center;display:grid;justify-items:center;gap:6px}
@@ -436,7 +441,7 @@ a.pc-line:hover{color:#8a6b3c}
     <div class="gulls" aria-hidden="true"></div>
     <div class="wrap beach-c">
       <h1>Sky Denson</h1>
-      <p class="lede">I build tools and visualizers to reimagine processes and places.</p>
+      <p class="lede">Building tools and visualizers to reimagine processes and places.</p>
     </div>
   </section>
   <div class="rope"></div>
@@ -547,12 +552,15 @@ a.pc-line:hover{color:#8a6b3c}
 <div class="pw" id="pw" role="dialog" aria-modal="true" aria-labelledby="pwT" hidden>
   <div class="pw-card">
     <button type="button" class="pw-x" aria-label="Close"><svg viewBox="-22 -22 44 44" aria-hidden="true"><path d="M10.00 0.00L17.00 0.00"/><circle cx="18.60" cy="0.00" r="2"/><path d="M7.07 7.07L12.02 12.02"/><circle cx="13.15" cy="13.15" r="2"/><path d="M0.00 10.00L0.00 17.00"/><circle cx="0.00" cy="18.60" r="2"/><path d="M-7.07 7.07L-12.02 12.02"/><circle cx="-13.15" cy="13.15" r="2"/><path d="M-10.00 0.00L-17.00 0.00"/><circle cx="-18.60" cy="0.00" r="2"/><path d="M-7.07 -7.07L-12.02 -12.02"/><circle cx="-13.15" cy="-13.15" r="2"/><path d="M-0.00 -10.00L-0.00 -17.00"/><circle cx="-0.00" cy="-18.60" r="2"/><path d="M7.07 -7.07L12.02 -12.02"/><circle cx="13.15" cy="-13.15" r="2"/><circle r="12" fill="none" stroke-width="2.4"/><path d="M-5 -5L5 5M5 -5L-5 5" stroke-width="2.4"/></svg></button>
+    <div class="pw-top">
     <div class="pw-l"><p class="pw-k"><span id="pwK"></span></p>
     <h2 id="pwT"></h2>
     <div class="pw-rope" aria-hidden="true"></div>
     <p class="pw-d" id="pwD"></p>
     <div class="pw-act" id="pwA"></div></div>
     <div class="pw-r"><div class="pw-mount" id="pwM"></div><div class="win browser pw-win" data-noport><div class="chrome"><span class="dots"><i></i><i></i><i></i></span><span class="url" id="pwU"></span></div><div class="pw-embed" id="pwE"></div></div></div>
+    </div>
+    <section class="pw-more"><h3>More projects</h3><div class="cards" id="pwMore"></div></section>
   </div>
 </div>
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mt">
@@ -638,7 +646,9 @@ function mount(el,kind){
 }
 
 /* home rows */
-$('#rows').innerHTML=P.map((p,i)=>`<button type="button" class="card" data-pw="${p.pw}" aria-haspopup="dialog" aria-label="${p.t}: ${p.sub}"><img src="shots/${p.img}" alt="" loading="lazy"${p.pos?` style="object-position:${p.pos}"`:''}><span class="cb">${p.s}</span><span class="cl"><b>${p.t.replace(' · Project 3500','')}</b><small>${p.sub}</small></span></button>`).join('');
+const host=u=>/drive\.google/.test(u)?'drive.google.com':u.replace(/^https?:\/\//,'').replace(/\/$/,'');
+window.cardHTML=p=>`<button type="button" class="pcard" data-pw="${p.pw}" aria-haspopup="dialog" aria-label="${p.t}: ${p.sub}"><div class="win browser" data-noport>${chrome(host(p.u))}<div class="cimg"><img src="shots/${p.img}" alt="" loading="lazy"${p.pos?` style="object-position:${p.pos}"`:''}></div></div><span class="cl"><b>${p.t.replace(' · Project 3500','')}</b><small>${p.sub}</small></span></button>`;
+window.P=P;$('#rows').innerHTML=P.map(cardHTML).join('');
 
 /* porthole cursor and emphasis */
 const port=$('#port'),portl=$('#portl');let hot=null;
@@ -832,7 +842,7 @@ const PW={
  bofa:{k:'Competition · 2025',t:'Bank of America Affordable Housing Competition',m:['Las Vegas, Nevada','Team Leader','2nd Place'],d:'Led the team that placed second with a 50 page LIHTC proposal, presentation and pro forma, covering tax credit structure, feasibility, equity and the needs of senior living to ease affordability pressure in Las Vegas.',url:'Final proposal',e:'<iframe src="https://drive.google.com/file/d/1aNihC_FmxgxdE4JnY6f_O0DDoqKPJJYm/preview" title="Bank of America Affordable Housing Competition proposal" loading="lazy" allow="autoplay"></iframe>',a:[['https://drive.google.com/file/d/1aNihC_FmxgxdE4JnY6f_O0DDoqKPJJYm/view?usp=drivesdk','Open the proposal ↗'],['https://business.bofa.com/en-us/content/affordable-housing-challenge.html','About the competition ↗']]}
 };
 let last=null;
-function open(key){const p=PW[key];if(!p)return;last=document.activeElement;
+function open(key){const p=PW[key];if(!p)return;if(dlg.hidden)last=document.activeElement;document.getElementById('pwMore').innerHTML=window.P.filter(q=>q.pw&&q.pw!==key).map(cardHTML).join('');document.querySelector('.pw-more').hidden=!window.P.some(q=>q.pw===key);
   document.getElementById('pwK').textContent=p.k;document.getElementById('pwT').textContent=p.t;
   document.getElementById('pwD').textContent=p.d;document.getElementById('pwU').textContent=p.url||'';
   const pm=document.getElementById('pwM'),pwin=dlg.querySelector('.pw-win');pm.innerHTML='';if(p.mount){pwin.style.display='none';pm.style.display='';mount(pm,p.mount)}else{pwin.style.display='';pm.style.display='none';document.getElementById('pwE').innerHTML=p.e}dlg.classList.toggle('wide',!!p.wide);const bx=dlg.querySelector('.pw-ba');if(bx){const r=bx.querySelector('input');r.addEventListener('input',()=>bx.style.setProperty('--x',r.value+'%'))}
@@ -846,7 +856,7 @@ function close(){if(dlg.hidden||dlg.classList.contains('out'))return;
   rope.animate([{transform:`translateY(${r.top-14}px)`},{transform:`translateY(${r.bottom-14}px)`}],{duration:550,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
   rope.animate([{backgroundPositionX:'0px'},{backgroundPositionX:`${(r.height*.6).toFixed(0)}px`}],{duration:550,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
   dlg.classList.add('out');setTimeout(()=>{rope.remove();done()},560)}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-pw]');if(b&&!b.closest('#pw')){e.preventDefault();open(b.dataset.pw)}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-pw]');if(b&&(!b.closest('#pw')||b.closest('.pw-more'))){e.preventDefault();open(b.dataset.pw)}});
 dlg.querySelector('.pw-x').addEventListener('click',close);
 dlg.addEventListener('click',e=>{if(e.target===dlg)close();const l=e.target.closest('.load');if(l){l.parentElement.innerHTML=`<iframe src="${l.dataset.src}" title="Live site" loading="lazy"></iframe>`}});
 addEventListener('keydown',e=>{if(e.key==='Escape')close()});
