@@ -106,6 +106,21 @@ button{font:inherit;cursor:pointer}
  .pw.wide .pw-r .pw-win{flex:1;flex-direction:column}
  .pw.wide .pw-r .pw-embed{flex:none;aspect-ratio:1536/695}
 }
+
+/* project cards */
+.cards{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(14px,1.6vw,22px)}
+.card{all:unset;box-sizing:border-box;position:relative;display:block;height:clamp(240px,24vw,340px);border-radius:12px;overflow:hidden;cursor:pointer;background:#0b1830;box-shadow:0 0 0 2px #b08d57,0 16px 30px -18px #000c;transition:transform .35s cubic-bezier(.2,.8,.3,1),box-shadow .35s}
+.card:nth-child(4n+1),.card:nth-child(4n+4){grid-column:span 7}.card:nth-child(4n+2),.card:nth-child(4n+3){grid-column:span 5}
+.card:last-child:nth-child(4n+3){grid-column:span 12}
+.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.8,.3,1)}
+.card:hover,.card:focus-visible{transform:translateY(-4px);box-shadow:0 0 0 3px #d9c08c,0 24px 40px -18px #000d}
+.card:hover img,.card:focus-visible img{transform:scale(1.04)}
+.cb{position:absolute;top:12px;left:12px;padding:4px 11px;border-radius:7px;background:#efe4cc;color:#1f3a5f;font:500 14px Fraunces,Georgia,serif;box-shadow:0 2px 6px #0004}
+.cl{position:absolute;left:12px;bottom:12px;max-width:calc(100% - 24px);padding:9px 14px 10px;border-radius:9px;background:#efe4cc;color:#1f3a5f;box-shadow:0 4px 14px #0005;display:grid;gap:2px}
+.cl b{font:500 clamp(20px,2vw,30px)/1.08 Fraunces,Georgia,serif}
+.cl small{font-size:clamp(13px,1.05vw,15px);color:#41597a}
+@media(max-width:760px){.card,.card:nth-child(n){grid-column:span 12;height:230px}}
+.pw-mount{width:100%;align-self:center}
 /* ship in a bottle note */
 .bottle{margin:clamp(40px,6vw,72px) auto 0;max-width:640px;text-align:center;display:grid;justify-items:center;gap:6px}
 .btl{width:min(360px,86vw);height:auto;animation:bob 5s ease-in-out infinite;transform-origin:50% 80%;overflow:visible}
@@ -435,8 +450,8 @@ a.pc-line:hover{color:#8a6b3c}
 
   <section class="band" style="padding-top:0"><div class="wrap">
     <h2 class="sec-h">Selected projects</h2>
-    <p style="color:var(--mute);margin:0 0 8px">Each window showcases each project, open each site to see more.</p>
-    <div id="rows"></div>
+    <p style="color:var(--mute);margin:0 0 18px">Select a project to see more.</p>
+    <div id="rows" class="cards"></div>
   </div></section>
   </div>
 
@@ -537,7 +552,7 @@ a.pc-line:hover{color:#8a6b3c}
     <div class="pw-rope" aria-hidden="true"></div>
     <p class="pw-d" id="pwD"></p>
     <div class="pw-act" id="pwA"></div></div>
-    <div class="pw-r"><div class="win browser pw-win" data-noport><div class="chrome"><span class="dots"><i></i><i></i><i></i></span><span class="url" id="pwU"></span></div><div class="pw-embed" id="pwE"></div></div></div>
+    <div class="pw-r"><div class="pw-mount" id="pwM"></div><div class="win browser pw-win" data-noport><div class="chrome"><span class="dots"><i></i><i></i><i></i></span><span class="url" id="pwU"></span></div><div class="pw-embed" id="pwE"></div></div></div>
   </div>
 </div>
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mt">
@@ -585,13 +600,13 @@ a.pc-line:hover{color:#8a6b3c}
 {
 const $=s=>document.querySelector(s);
 const P=[
- {id:'galveston-2050',pw:'g50',w:'g50',t:'Galveston 2050',k:'Civic plan · Website · 3D tool',c:'Plan',pl:'Galveston, Texas',s:'In progress',u:'https://galveston2050.com',d:'A master plan and manifesto for the island. Its website opens with chapter one: build your own Seawall in 3D.'},
- {id:'galveston-online',w:'go',t:'Galveston Online',k:'Browser game · 3D model',c:'Game',pl:'Galveston, Texas',s:'Live',u:'https://galveston.online',d:'Downtown Galveston in 3D. Fly over the island, inspect any building, then explore at street level.'},
- {id:'human-scaled',w:'hs',t:'Human Scaled',k:'Videos · Resource hub',c:'Hub',pl:'Worldwide',s:'Live',u:'https://humanscaled.org',d:'Educational content connecting viewers to a hub of organizations, places, and a glossary for people who want walkable, beautiful, financially strong towns.'},
- {id:'bofa',pw:'bofa',w:'bofa',t:'Bank of America Affordable Housing Competition',k:'Competition · Team Leader · 2nd Place',c:'Competition',pl:'Las Vegas, Nevada',s:'Complete',u:'https://drive.google.com/file/d/1aNihC_FmxgxdE4JnY6f_O0DDoqKPJJYm/view?usp=drivesdk',d:'A 50 page LIHTC proposal, presentation and pro forma for senior living, easing affordability pressure in Las Vegas.'},
- {id:'project-3500',pw:'citymakers',w:'p35',t:'INTBAU Summer Studio · Project 3500',k:'Design studio · Hand drawing',c:'Studio',pl:'Charleston, South Carolina',s:'Complete',u:'https://drive.google.com/file/d/1vZQGnY1oSgrimWieugXWHnqOY2gQ6Xk0/view?usp=sharing',d:'Hand drawn infill proposals for affordable housing beside Charleston&#39;s historic core, presented to a jury from the City of Charleston, CNU and DPZ.'},
- {id:'travel-atlas',w:'ta',t:'Travel Atlas',u:'https://skydenson.github.io/travel-atlas',k:'Mobile app · Data visualization',c:'App',pl:'Worldwide',s:'In progress',d:'Turning a user&#39;s travel log into a full atlas: a globe of routes, data visualizers, and a stamp book of every country.'},
- {id:'contacts',w:'ct',t:'Contacts',u:'https://skydenson.github.io/contacts-by-sky',k:'Mobile app',c:'App',pl:'Worldwide',s:'In progress',d:'A new Contacts app which helps sort your contacts by an Atlas of places, an Orbit of your circles, and a built in CRM, all synced with Google.'}
+ {id:'galveston-2050',img:'g50-2050.jpg',sub:'Build Your Seawall, a community 3D visualizer',pw:'g50',w:'g50',t:'Galveston 2050',k:'Civic plan · Website · 3D tool',c:'Plan',pl:'Galveston, Texas',s:'In progress',u:'https://galveston2050.com',d:'A master plan and manifesto for the island. Its website opens with chapter one: build your own Seawall in 3D.'},
+ {id:'galveston-online',img:'go-city.jpg',sub:'Downtown Galveston in 3D, in your browser',pw:'go',w:'go',t:'Galveston Online',k:'Browser game · 3D model',c:'Game',pl:'Galveston, Texas',s:'Live',u:'https://galveston.online',d:'Downtown Galveston in 3D. Fly over the island, inspect any building, then explore at street level.'},
+ {id:'human-scaled',img:'hs-hero.jpg',pos:'0 50%',sub:'A resource hub for walkable, beautiful towns',pw:'hs',w:'hs',t:'Human Scaled',k:'Videos · Resource hub',c:'Hub',pl:'Worldwide',s:'Live',u:'https://humanscaled.org',d:'Educational content connecting viewers to a hub of organizations, places, and a glossary for people who want walkable, beautiful, financially strong towns.'},
+ {id:'bofa',img:'bofa-courtyard.jpg',sub:'Second place senior living LIHTC proposal',pw:'bofa',w:'bofa',t:'Bank of America Affordable Housing Competition',k:'Competition · Team Leader · 2nd Place',c:'Competition',pl:'Las Vegas, Nevada',s:'Complete',u:'https://drive.google.com/file/d/1aNihC_FmxgxdE4JnY6f_O0DDoqKPJJYm/view?usp=drivesdk',d:'A 50 page LIHTC proposal, presentation and pro forma for senior living, easing affordability pressure in Las Vegas.'},
+ {id:'project-3500',img:'p3500-greenspace.jpg',sub:'Hand drawn affordable housing infill',pw:'citymakers',w:'p35',t:'INTBAU Summer Studio · Project 3500',k:'Design studio · Hand drawing',c:'Studio',pl:'Charleston, South Carolina',s:'Complete',u:'https://drive.google.com/file/d/1vZQGnY1oSgrimWieugXWHnqOY2gQ6Xk0/view?usp=sharing',d:'Hand drawn infill proposals for affordable housing beside Charleston&#39;s historic core, presented to a jury from the City of Charleston, CNU and DPZ.'},
+ {id:'travel-atlas',img:'ta-vis.jpg',sub:'A travel log turned into an atlas',pw:'ta',w:'ta',t:'Travel Atlas',u:'https://skydenson.github.io/travel-atlas',k:'Mobile app · Data visualization',c:'App',pl:'Worldwide',s:'In progress',d:'Turning a user&#39;s travel log into a full atlas: a globe of routes, data visualizers, and a stamp book of every country.'},
+ {id:'contacts',img:'ct-people.jpg',pos:'50% 0',sub:'Contacts sorted by places and circles',pw:'ct',w:'ct',t:'Contacts',u:'https://skydenson.github.io/contacts-by-sky',k:'Mobile app',c:'App',pl:'Worldwide',s:'In progress',d:'A new Contacts app which helps sort your contacts by an Atlas of places, an Orbit of your circles, and a built in CRM, all synced with Google.'}
 ];
 const IDX=[...P.map(p=>({t:p.t,c:p.c,pl:p.pl,s:p.s,u:p.u})),{t:'Malioboro Mobile',c:'Game',pl:'Yogyakarta, Java',s:'In progress'},{t:'OnCore',c:'Hub',pl:'Indonesia',s:'In progress'}];
 
@@ -623,8 +638,7 @@ function mount(el,kind){
 }
 
 /* home rows */
-$('#rows').innerHTML=P.map(p=>`<div class="row" data-hot><div class="copy"><h3>${p.t}</h3><span class="k">${p.k}</span><p>${p.d}</p><div class="acts">${p.pw?`<button type="button" class="btn solid" data-pw="${p.pw}">Learn more</button>`:`<a class="btn solid" href="${p.u}" target="_blank" rel="noopener">Open project ↗</a>`}</div></div><div data-win="${p.w}"></div></div>`).join('');
-document.querySelectorAll('[data-win]').forEach(el=>mount(el,el.dataset.win));
+$('#rows').innerHTML=P.map((p,i)=>`<button type="button" class="card" data-pw="${p.pw}" aria-haspopup="dialog" aria-label="${p.t}: ${p.sub}"><img src="shots/${p.img}" alt="" loading="lazy"${p.pos?` style="object-position:${p.pos}"`:''}><span class="cb">${p.s}</span><span class="cl"><b>${p.t.replace(' · Project 3500','')}</b><small>${p.sub}</small></span></button>`).join('');
 
 /* porthole cursor and emphasis */
 const port=$('#port'),portl=$('#portl');let hot=null;
@@ -808,6 +822,10 @@ document.querySelector('.backp')?.addEventListener('click',e=>{
 (()=>{const dlg=document.getElementById('pw');if(!dlg)return;
 const soon=(t,sub)=>`<div class="pw-soon"><svg viewBox="-40 -40 80 80"><circle r="34" fill="none" stroke="#b08d57" stroke-width="1.6"/><circle r="28" fill="none" stroke="#b08d57" stroke-width=".7"/><g transform="rotate(35)"><path d="M0 -26 L5 0 L0 26 L-5 0Z" fill="#c6dcf6"/><path d="M0 -26 L5 0 L-5 0Z" fill="#b08d57"/></g><circle r="2.5" fill="#efe4cc"/></svg><b>${t}</b><small>${sub}</small></div>`;
 const PW={
+ go:{k:'Browser game · Live',t:'Galveston Online',d:'Downtown Galveston in 3D. Fly over the island, inspect any building, then explore at street level.',mount:'go',wide:1,a:[['https://galveston.online','Open galveston.online ↗']]},
+ hs:{k:'Videos · Resource hub · Live',t:'Human Scaled',d:'Educational content connecting viewers to a hub of organizations, places and a glossary for people who want walkable, beautiful, financially strong towns.',mount:'hs',wide:1,a:[['https://humanscaled.org','Open humanscaled.org ↗']]},
+ ta:{k:'Mobile app · In progress',t:'Travel Atlas',d:'Turning a travel log into a full atlas: a globe of routes, data visualizers and a stamp book of every country. Tap the tabs inside the window to switch views.',mount:'ta',wide:1,a:[['https://skydenson.github.io/travel-atlas','Open Travel Atlas ↗']]},
+ ct:{k:'Mobile app · In progress',t:'Contacts',d:'A new Contacts app that sorts your contacts by an Atlas of places, an Orbit of your circles and a built in CRM, all synced with Google. Tap the tabs inside the window to switch views.',mount:'ct',wide:1,a:[['https://skydenson.github.io/contacts-by-sky','Open Contacts ↗']]},
  uli:{k:'Competition · 2027',t:'ULI Hines Student Competition',m:['Team with Pratt Institute'],d:'Competing in the 2027 ULI Hines Student Competition alongside students from Pratt Institute, shaping a master plan and development proposal for a large urban site, from the design concept through the numbers that make it work.',url:'uli.org',e:soon('Work in progress','The proposal will be shared here after the competition.'),a:[['https://americas.uli.org/programs/awards-competitions/hines-student-design-competition-americas/','About the competition ↗']]},
  g50:{k:'Civic plan · 2026 to 2027',t:'Galveston 2050',m:['Galveston, Texas','Author'],d:'A civic master plan and urban manifesto for Galveston Island, covering governance, urban design, mobility, ecology and phased implementation. Its website opens with chapter one: build your own Seawall in 3D.',url:'galveston2050.com',e:'<div class="ba pw-ba" style="--x:60%"><img src="shots/g50-2050.jpg" alt="The Seawall in the 2050 proposal"><img class="bef" src="shots/g50-today.jpg" alt="The Seawall today"><span class="tag l">Today</span><span class="tag r">2050</span><span class="line"></span><span class="grip" aria-hidden="true"><svg width="20" height="12" viewBox="0 0 20 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 1L1 6l5 5M14 1l5 5-5 5"/></svg></span><input type="range" min="0" max="100" value="60" step="0.5" aria-label="Compare the Seawall today and in 2050"></div>',wide:1,a:[['https://galveston2050.com','Open galveston2050.com ↗']]},
  citymakers:{k:'Design studio · 2026',t:'INTBAU Summer Studio',m:['Charleston, SC','Citymakers Collective'],d:'An intensive two week studio in human centered urbanism with an international cohort of architects, planners and developers. I produced hand drawn site proposals for Project 3500, affordable housing infill beside Charleston’s historic core, and presented the final work to industry leaders.',url:'drive.google.com',e:'<iframe src="https://drive.google.com/file/d/1vZQGnY1oSgrimWieugXWHnqOY2gQ6Xk0/preview" title="Project 3500 studio portfolio" loading="lazy"></iframe>',a:[['https://drive.google.com/file/d/1vZQGnY1oSgrimWieugXWHnqOY2gQ6Xk0/view?usp=sharing','Open the studio portfolio ↗'],['https://citymakerscollective.org/','Citymakers Collective ↗']]},
@@ -816,12 +834,12 @@ const PW={
 let last=null;
 function open(key){const p=PW[key];if(!p)return;last=document.activeElement;
   document.getElementById('pwK').textContent=p.k;document.getElementById('pwT').textContent=p.t;
-  document.getElementById('pwD').textContent=p.d;document.getElementById('pwU').textContent=p.url;
-  document.getElementById('pwE').innerHTML=p.e;dlg.classList.toggle('wide',!!p.wide);const bx=dlg.querySelector('.pw-ba');if(bx){const r=bx.querySelector('input');r.addEventListener('input',()=>bx.style.setProperty('--x',r.value+'%'))}
+  document.getElementById('pwD').textContent=p.d;document.getElementById('pwU').textContent=p.url||'';
+  const pm=document.getElementById('pwM'),pwin=dlg.querySelector('.pw-win');pm.innerHTML='';if(p.mount){pwin.style.display='none';pm.style.display='';mount(pm,p.mount)}else{pwin.style.display='';pm.style.display='none';document.getElementById('pwE').innerHTML=p.e}dlg.classList.toggle('wide',!!p.wide);const bx=dlg.querySelector('.pw-ba');if(bx){const r=bx.querySelector('input');r.addEventListener('input',()=>bx.style.setProperty('--x',r.value+'%'))}
   document.getElementById('pwA').innerHTML=p.a.map(([u,l])=>`<a class="btn solid" href="${u}" target="_blank" rel="noopener">${l}</a>`).join('');
   dlg.hidden=false;document.body.style.overflow='hidden';dlg.querySelector('.pw-card').scrollTop=0;dlg.querySelector('.pw-x').focus()}
 function close(){if(dlg.hidden||dlg.classList.contains('out'))return;
-  const done=()=>{dlg.classList.remove('out');dlg.hidden=true;document.body.style.overflow='';document.getElementById('pwE').innerHTML='';last&&last.focus()};
+  const done=()=>{dlg.classList.remove('out');dlg.hidden=true;document.body.style.overflow='';document.getElementById('pwE').innerHTML='';document.getElementById('pwM').innerHTML='';last&&last.focus()};
   if(matchMedia('(prefers-reduced-motion: reduce)').matches)return done();
   const r=dlg.querySelector('.pw-card').getBoundingClientRect(),rope=document.createElement('div');rope.className='roll';
   Object.assign(rope.style,{zIndex:71,left:r.left+'px',right:'auto',width:r.width+'px'});document.body.appendChild(rope);
