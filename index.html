@@ -406,7 +406,7 @@ body.curl .pcurl{width:clamp(70px,9vw,120px);height:clamp(70px,9vw,120px)}
 .pc-mail.ok::after{opacity:1;transform:none}
 @media(max-width:700px),(pointer:coarse){.pc-line.pc-mail{cursor:pointer}}
 .modal{overflow:auto}
-@media(max-width:620px){.pc-l{height:max(260px,calc(100svh - 330px))!important}.pc-l svg{transform:none}.modal{place-items:center!important;padding:12px!important}.pc-wrap{width:100%}}
+@media(max-width:620px){.pc-l{height:auto!important;aspect-ratio:300/380}.pc-l svg{transform:none}.modal{place-items:center!important;padding:12px!important}.pc-wrap{width:min(100%,calc((100svh - 280px) * .79 + 24px))}}
 @media(max-height:760px){.modal{place-items:start center;padding-top:12px}}
 
 
