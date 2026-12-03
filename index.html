@@ -481,6 +481,19 @@ body.curl .pcurl{width:clamp(70px,9vw,120px);height:clamp(70px,9vw,120px)}
 .cv-kb{padding:3% 6% 4%;display:grid;gap:1px}.cv-kb small{font:500 clamp(7px,.62vw,9px) ui-monospace,Menlo,monospace;letter-spacing:.14em;color:#7a8494;display:flex;align-items:center;gap:5px}.cv-kb b{font-size:clamp(11px,1.05vw,15px)}.cv-kb em{font-style:normal;font-size:clamp(8px,.75vw,11px);color:#7a8494}
 @media(prefers-reduced-motion:reduce){.cv-a{animation:none}}
 @media(max-width:600px){.cviz{aspect-ratio:1/1}.cv-d{display:none}.cv-m{display:block}.cv-person{width:30%;left:3%}.cv-par{left:51%;width:44%}.cv-kh{height:42px}.cv-back{left:54%}}
+
+.cv-person{width:33%!important;left:3%!important;padding:5% 2.4% 4%!important;gap:6px!important;background:#f4f5f8!important;border:1px solid #e4e7ee}
+.cv-av{width:58%!important;aspect-ratio:1;position:relative;box-shadow:none!important;background:none!important;display:grid;place-items:center}
+.cv-av::before{display:none}
+.cv-ring{position:absolute;inset:0;width:100%;height:100%}
+.cv-av b{width:78%;aspect-ratio:1;border-radius:50%;background:#fff;display:grid;place-items:center;font:800 clamp(16px,2.2vw,30px) Inter,system-ui,sans-serif;color:#0b0b0b}
+.cv-nm{font:800 clamp(12px,1.35vw,19px)/1.15 Inter,system-ui,sans-serif;color:#0b0b0b;margin-top:2%}
+.cv-btns{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;width:100%;margin-top:4%}
+.cv-b{grid-column:span 2;background:#fff;border:1px solid #e6e8ee;border-radius:8px;box-shadow:0 2px 6px -3px #0002;display:grid;justify-items:center;gap:2px;padding:6% 2%;font:600 clamp(6px,.62vw,9px) Inter,system-ui,sans-serif;color:#111}
+.cv-b:nth-child(n+4){grid-column:span 3;display:flex;justify-content:center;align-items:center;gap:4px}
+.cv-b svg{width:clamp(9px,.9vw,13px);height:clamp(9px,.9vw,13px)}
+.cv-kh{height:auto!important;aspect-ratio:272/91;background-size:cover;background-position:center}
+@media(max-width:600px){.cviz{aspect-ratio:4/5!important}.cv-person{width:64%!important;left:18%!important;top:3%!important;transform:none!important;padding:4% 3% 3%!important}.cv-av{width:38%!important}.cv-par{width:45%!important;top:57%!important;left:3%!important;padding:2.4% 3%!important}.cv-par+.cv-par+.cv-par{left:52%!important}.cv-back{left:7%!important;top:50%!important;height:20%!important}.cv-b{font-size:7.5px}.cv-ph{font-size:10px}.cv-kb b{font-size:11px}}
 </style>
 </head>
 <body>
@@ -799,11 +812,11 @@ const kid=(nm,sub,img,ic,n)=>`<div class="cv-kid"><div class="cv-kh" style="back
 const ph=(t,n)=>`<div class="cv-ph">${fold}<span>${t}</span><i>${n}</i></div>`;
 const arrows=(vb,sx,ex,ya,yb)=>`<svg class="cv-arrows" viewBox="0 0 ${vb} 100"><defs><marker id="cvh${vb}" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1.5 10 6 1 10.5 3.5 6z" fill="#b08d57"/></marker></defs><path class="cv-a" marker-end="url(#cvh${vb})" d="M${sx} 46 C${sx+(ex-sx)*.45} 46,${sx+(ex-sx)*.5} ${ya},${ex} ${ya}"/><path class="cv-a" marker-end="url(#cvh${vb})" d="M${sx} 54 C${sx+(ex-sx)*.45} 54,${sx+(ex-sx)*.5} ${yb},${ex} ${yb}"/></svg>`;
 return `<div class="win cviz" data-noport role="img" aria-label="Contact Amara Okafor placed in Arkwright Studio, filed under both Work and New York, and in Travel Crew under Friends">
-<div class="cv-person"><span class="cv-av">AO</span><b>Amara Okafor</b><small>Associate, Arkwright Studio</small></div>
-<div class="cv-d">${arrows(133,40,73,33,76)}</div><div class="cv-m">${arrows(100,33,51,31,76)}</div>
+<div class="cv-person"><span class="cv-av"><svg class="cv-ring" viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="#d9dde6" stroke-width="7"/><g fill="none" stroke-width="7" stroke-linecap="round" transform="rotate(-90 50 50)"><circle cx="50" cy="50" r="44" stroke="#f0913a" pathLength="300" stroke-dasharray="88 212" stroke-dashoffset="-6"/><circle cx="50" cy="50" r="44" stroke="#3bb67f" pathLength="300" stroke-dasharray="88 212" stroke-dashoffset="-106"/><circle cx="50" cy="50" r="44" stroke="#ee6f6f" pathLength="300" stroke-dasharray="88 212" stroke-dashoffset="-206"/></g></svg><b>AO</b></span><strong class="cv-nm">Amara Okafor</strong><div class="cv-btns"><span class="cv-b"><svg viewBox="0 0 24 24" fill="none" stroke="#0a7cff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span>Call</span></span><span class="cv-b"><svg viewBox="0 0 24 24" fill="none" stroke="#0a7cff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg><span>Text</span></span><span class="cv-b"><svg viewBox="0 0 24 24" fill="none" stroke="#0a7cff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l1.6-4.6A8.5 8.5 0 1 1 8 19.6z"/></svg><span>WhatsApp</span></span><span class="cv-b"><svg viewBox="0 0 24 24" fill="none" stroke="#0a7cff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="#0a7cff"/></svg><span>Instagram</span></span><span class="cv-b"><svg viewBox="0 0 24 24" fill="none" stroke="#0a7cff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg><span>LinkedIn</span></span></div></div>
+<div class="cv-d">${arrows(133,48,73,33,76)}</div><div class="cv-m"><svg class="cv-arrows" viewBox="0 0 100 125"><defs><marker id="cvhm" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1.5 10 6 1 10.5 3.5 6z" fill="#b08d57"/></marker></defs><path class="cv-a" marker-end="url(#cvhm)" d="M42 56 C40 60,30 58,30 63"/><path class="cv-a" marker-end="url(#cvhm)" d="M58 56 C60 62,74 60,75 69"/></svg></div>
 <div class="cv-par cv-back" style="top:1.5%">${ph('New York',18)}</div>
-<div class="cv-par" style="top:11%">${ph('Work',3)}${kid('Arkwright Studio','NEW YORK','ct-h-ny.jpg',brief,3)}</div>
-<div class="cv-par" style="top:55%">${ph('Friends',5)}${kid('Travel Crew','GROUP','ct-h-green.jpg',ppl,8)}</div>
+<div class="cv-par cv-w" style="top:11%">${ph('Work',3)}${kid('Arkwright Studio','NEW YORK','ct-h-ny.jpg',brief,3)}</div>
+<div class="cv-par" style="top:56%">${ph('Friends',5)}${kid('Travel Crew','GROUP','ct-h-green.jpg',ppl,8)}</div>
 </div>`};
 window.miniHTML=p=>`<button type="button" class="mcard" data-pw="${p.pw}" aria-haspopup="dialog" aria-label="${p.t}"><span class="mimg"><img src="shots/${p.ba?'g50-2050.jpg':p.img}" alt="" loading="lazy"></span><b>${p.t.replace(' · Project 3500','')}</b><small>${p.k}</small></button>`;
 (()=>{let d=null,moved=false,sx=0,raf=0,px=0;
@@ -1029,7 +1042,7 @@ const PW={
   {h:'Groups',t:'Schools, close circles and places each get their own card and map. Contacts are sorted automatically by their area code, and search finds anyone by name, place, company or note.',img:'ct-b-groups.jpg',bar:'contacts-by-sky'},
   {img:'ct-b-places.jpg',bar:'contacts-by-sky / locations'},
   {h:'One contact, many groups',t:'Add someone to as many groups as you like. Groups can sit in multiple parent folders at once, making it easy to find people in a diverse, ever changing life.',viz:'multi'},
-  {h:'Orbits: your circles',t:'Orbits puts you at the center and arranges your circles around you like a solar system.\n\nFilter the orbits by location, work, education or friends to see how the different parts of your life overlap.',img:'ct-b-orbit.jpg',bar:'contacts-by-sky / orbits'},
+  {h:'Orbits: your circles',t:'Orbits puts you at the center and arranges your circles around you like a solar system. Filter the orbits to see how the different parts of your life overlap.',img:'ct-b-orbit.jpg',bar:'contacts-by-sky / orbits'},
   {h:'A map of everyone you know',t:'The Atlas turns your address book into a map. Every glowing point is a place you share with someone. Zoom in on a region to see who is there, or tap a city to pull up everyone connected to it.',img:'ct-b-map.jpg',bar:'contacts-by-sky / atlas'},
   {h:'Built in CRM',t:'Keep track of follow ups for work and networking right beside your contacts.'},
   {h:'Synced with Google, LinkedIn and Instagram',t:'Works on top of the Google contacts you already have, and keeps each person linked to their LinkedIn and Instagram.'},
