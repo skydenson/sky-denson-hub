@@ -461,7 +461,24 @@ body.curl .pcurl{width:clamp(70px,9vw,120px);height:clamp(70px,9vw,120px)}
  .pp-duo{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,4vw,64px);padding:28px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 }
 @media(max-width:899px){.pp-txt{text-align:center}.pp-imgs{margin-top:18px}.pp-duo .pp-txt+.pp-txt{margin-top:28px}}
-.pp-sub{margin-top:26px}
+.pp-sub{margin-top:26px}.pp-sub figure{margin:0!important}
+
+@media(min-width:900px){.pp-row.pp-end-al{align-items:end}}
+.cviz{position:relative;aspect-ratio:16/10;background:linear-gradient(135deg,#f6f7fb,#eef1f8 60%,#f3eefc);border-radius:16px;overflow:hidden;border:6px solid #b08d57;box-shadow:0 0 0 1.5px #4a361c,0 22px 44px -22px #000c;font-family:Inter,system-ui,sans-serif;color:#111}
+.cv-person{position:absolute;left:5%;top:50%;transform:translateY(-50%);width:25%;background:#fff;border-radius:14px;box-shadow:0 6px 18px -8px #1f3a5f55;padding:7% 2% 6%;display:grid;justify-items:center;gap:4px;text-align:center}
+.cv-av{width:clamp(40px,4.6vw,58px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:clamp(12px,1.2vw,16px);background:#fff;box-shadow:0 0 0 3px #fff,0 0 0 5px transparent;position:relative}
+.cv-av::before{content:"";position:absolute;inset:-4px;border-radius:50%;background:conic-gradient(#f07a7a 0 33%,#33b07a 0 66%,#7c83f0 0);-webkit-mask:radial-gradient(circle,transparent 62%,#000 64%);mask:radial-gradient(circle,transparent 62%,#000 64%)}
+.cv-person b{font-size:clamp(11px,1.05vw,15px)}.cv-person small{font-size:clamp(9px,.8vw,11px);color:#7a8494}
+.cv-arrows{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.cv-arrows path{fill:none;stroke:#b08d57;stroke-width:2.4;vector-effect:non-scaling-stroke;stroke-dasharray:6 5;marker-end:url(#cvh);animation:cvd 1.2s linear infinite}
+@keyframes cvd{to{stroke-dashoffset:-22}}
+.cv-par{position:absolute;left:56%;width:39%;height:41%;background:#ffffffb3;border:1.5px solid #dfe3ec;border-radius:14px;padding:3% 3.5%;display:flex;flex-direction:column;gap:6%;backdrop-filter:blur(2px)}
+.cv-ph{display:flex;align-items:center;gap:6px;font-weight:600;font-size:clamp(10px,1vw,14px);color:#1d2330}.cv-ph svg{color:#8a93a6}.cv-ph i{margin-left:auto;font-style:normal;font-size:.8em;color:#9aa3b2}
+.cv-kid{flex:1;min-height:0;background:#fff;border-radius:10px;box-shadow:0 4px 12px -6px #1f3a5f66;overflow:hidden;display:flex;flex-direction:column}
+.cv-kh{height:38%;flex:none}.cv-kh svg{width:100%;height:100%;display:block}
+.cv-kb{padding:3% 6%;display:grid;gap:1px}.cv-kb small{font-size:clamp(7px,.6vw,9px);letter-spacing:.1em;color:#8a93a6;display:flex;align-items:center;gap:4px}.cv-kb b{font-size:clamp(11px,1vw,14px)}.cv-kb em{font-style:normal;font-size:clamp(8px,.75vw,11px);color:#7a8494}
+@media(prefers-reduced-motion:reduce){.cv-arrows path{animation:none}}
+@media(max-width:600px){.cviz{aspect-ratio:1/1}.cv-par{height:43%}.cv-par[style*='52%']{top:51%!important}.cv-person{width:30%;left:3%}.cv-par{left:52%;width:45%}}
 </style>
 </head>
 <body>
@@ -772,6 +789,18 @@ function mount(el,kind){
 /* home rows */
 const host=u=>/drive\.google/.test(u)?'drive.google.com':u.replace(/^https?:\/\//,'').replace(/\/$/,'');
 window.cardHTML=p=>`<button type="button" class="pcard" data-pw="${p.pw}" aria-haspopup="dialog" aria-label="${p.t}: ${p.sub}"><span class="cl"><b>${p.t.replace(' · Project 3500','')}</b><span class="ck">${p.k}</span><small>${p.d}</small><span class="cgo">View project <span aria-hidden="true">→</span></span></span><div class="win browser" data-noport>${chrome(p.bar||host(p.u))}<div class="cimg">${p.ba?`<div class="ba" style="--x:50%"><img src="shots/g50-2050.jpg" alt="" loading="lazy"><img class="bef" src="shots/g50-today.jpg" alt="" loading="lazy"><span class="tag l">2026</span><span class="tag r">2050</span><span class="line"></span><span class="grip" aria-hidden="true"><svg width="20" height="12" viewBox="0 0 20 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 1L1 6l5 5M14 1l5 5-5 5"/></svg></span></div>`:`<img src="shots/${p.img}" alt="" loading="lazy"${p.pos?` style="object-position:${p.pos}"`:''}>`}</div></div></button>`;
+window.CTVIZ=()=>{const topo=c=>`<svg viewBox="0 0 120 40" preserveAspectRatio="xMidYMid slice"><g fill="none" stroke="${c}" stroke-width=".8" opacity=".55"><ellipse cx="60" cy="20" rx="44" ry="15"/><ellipse cx="62" cy="20" rx="32" ry="10"/><ellipse cx="63" cy="20" rx="20" ry="6"/><ellipse cx="64" cy="20" rx="9" ry="3"/></g></svg>`;
+const kid=(nm,sub,c,bg,ic)=>`<div class="cv-kid"><div class="cv-kh" style="background:${bg}">${topo(c)}</div><div class="cv-kb"><small>${ic} ${sub}</small><b>${nm}</b><em>${nm==='Harvard'?'6':'8'} people</em></div></div>`;
+const cap='<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg>';
+const ppl='<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5M15 15c3 0 6 1.5 6 4"/></svg>';
+const fold='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>';
+return `<div class="win cviz" data-noport role="img" aria-label="Contact Amara placed in Harvard under Education and Travel Crew under Friends">
+<div class="cv-person"><span class="cv-av">AO</span><b>Amara Okafor</b><small>2 groups</small></div>
+<svg class="cv-arrows" viewBox="0 0 100 100" preserveAspectRatio="none"><defs><marker id="cvh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#b08d57"/></marker></defs>
+<path d="M30 46 C40 46,42 30,55 30" /><path d="M30 54 C40 54,42 72,55 72" /></svg>
+<div class="cv-par" style="top:7%"><div class="cv-ph">${fold}<span>Education</span><i>4</i></div>${kid('Harvard','BOSTON','#7c83f0','#eef0ff',cap)}</div>
+<div class="cv-par" style="top:52%"><div class="cv-ph">${fold}<span>Friends</span><i>5</i></div>${kid('Travel Crew','GROUP','#33b07a','#e9f8f1',ppl)}</div>
+</div>`};
 window.miniHTML=p=>`<button type="button" class="mcard" data-pw="${p.pw}" aria-haspopup="dialog" aria-label="${p.t}"><span class="mimg"><img src="shots/${p.ba?'g50-2050.jpg':p.img}" alt="" loading="lazy"></span><b>${p.t.replace(' · Project 3500','')}</b><small>${p.k}</small></button>`;
 (()=>{let d=null,moved=false,sx=0,raf=0,px=0;
 const set=()=>{raf=0;if(!d)return;const r=d.getBoundingClientRect();d.style.setProperty('--x',Math.max(3,Math.min(97,(px-r.left)/r.width*100))+'%')};
@@ -995,10 +1024,11 @@ const PW={
  ct:{blog:[
   {h:'Groups',t:'Schools, close circles and places each get their own card and map. Search finds anyone by name, place, company or note.',img:'ct-b-groups.jpg',bar:'contacts-by-sky'},
   {img:'ct-b-places.jpg',bar:'contacts-by-sky / locations'},
-  {h:'Synced with Google',t:'Works on top of the Google contacts you already have.'},
-  {h:'Built in CRM',t:'Keep track of follow ups for work and networking right beside your contacts.'},
+  {h:'One contact, many groups',t:'Add someone to as many groups as you like. Amara lives under Harvard in Education and under Travel Crew in Friends at the same time, with no duplicate contacts.',viz:'multi'},
   {h:'Orbits: your circles',t:'Orbits puts you at the center and arranges your circles around you like a solar system.\n\nFilter the orbits by location, work, education or friends to see how the different parts of your life overlap.',img:'ct-b-orbit.jpg',bar:'contacts-by-sky / orbits'},
   {h:'A map of everyone you know',t:'The Atlas turns your address book into a map. Every glowing point is a place you share with someone.\n\nZoom in on a region to see who is there, or tap a city to pull up everyone connected to it. It is the fastest way to answer "who do I know in this city?" before a trip or a move.',img:'ct-b-map.jpg',bar:'contacts-by-sky / atlas'},
+  {h:'Built in CRM',t:'Keep track of follow ups for work and networking right beside your contacts.'},
+  {h:'Synced with Google',t:'Works on top of the Google contacts you already have.'},
   {cta:2}
  ],k:'Mobile app',t:'Contacts',d:'Contacts rethinks the address book around the places and people in your life: a map of everyone you know, your circles arranged like planets, and groups that sort themselves.',mount:'ct',wide:1,a:[['https://skydenson.github.io/contacts-by-sky','Open Contacts ↗']]},
  uli:{k:'Competition · 2027',t:'ULI Hines Student Competition',m:['Team with Pratt Institute'],d:'Team of NYU Schack and Pratt Institute students competing in the 2027 ULI Hines Student Competition, shaping a master plan and development proposal for a large urban site, from the design concept through underwriting proforma.',url:'uli.org',e:soon('Work in progress','The proposal will be shared here after the competition.'),a:[['https://americas.uli.org/programs/awards-competitions/hines-student-design-competition-americas/','About the competition ↗']]},
@@ -1008,10 +1038,10 @@ const PW={
 };
 let last=null;
 function open(key){const p=PW[key];if(!p)return;{const post=document.getElementById('pwPost'),u=(p.a&&p.a[0]&&p.a[0][0])||'#';if(p.blog){const rows=[];let end='';for(const b of p.blog){if(b.cta){if(b.cta===2)end=`<div class="pp-end"><h3>See it for yourself</h3><a class="btn solid" href="${u}" target="_blank" rel="noopener">Open ${p.t} <span aria-hidden="true">↗</span></a></div>`;continue}
- if(!b.h&&b.img&&rows.length){rows[rows.length-1].imgs.push(b.img);continue}rows.push({h:b.h,t:b.t,imgs:b.img?[b.img]:[]})}
+ if(!b.h&&b.img&&rows.length){rows[rows.length-1].imgs.push(b.img);continue}rows.push({h:b.h,t:b.t,imgs:b.img?[b.img]:[],viz:b.viz})}
  const ps=t=>t?t.split('\n\n').map(x=>`<p>${x}</p>`).join(''):'';let side=0,html='',duo=[];
  const flush=()=>{if(duo.length){html+=`<div class="pp-duo">${duo.map(r=>`<div class="pp-txt"><h3>${r.h}</h3>${ps(r.t)}</div>`).join('')}</div>`;duo=[]}};
- for(const r of rows){if(!r.imgs.length){duo.push(r);continue}flush();const F=i=>`<figure><div class="win" data-noport><img src="shots/${i}" alt="" loading="lazy"></div></figure>`;html+=`<section class="pp-row${side++%2?' flip':''}"><div class="pp-txt">${r.h?`<h3>${r.h}</h3>`:''}${ps(r.t)}${r.imgs.slice(1).map(i=>`<div class="pp-sub">${F(i)}</div>`).join('')}</div><div class="pp-imgs">${F(r.imgs[0])}</div></section>`}
+ for(const r of rows){if(r.viz){flush();html+=`<section class="pp-row${side++%2?' flip':''}"><div class="pp-txt"><h3>${r.h}</h3>${ps(r.t)}</div><div class="pp-imgs">${window.CTVIZ()}</div></section>`;continue}if(!r.imgs.length){duo.push(r);continue}flush();const F=i=>`<figure><div class="win" data-noport><img src="shots/${i}" alt="" loading="lazy"></div></figure>`;html+=`<section class="pp-row${side++%2?' flip':''}${r.imgs.length>1?' pp-end-al':''}"><div class="pp-txt">${r.h?`<h3>${r.h}</h3>`:''}${ps(r.t)}${r.imgs.slice(1).map(i=>`<div class="pp-sub">${F(i)}</div>`).join('')}</div><div class="pp-imgs">${F(r.imgs[0])}</div></section>`}
  flush();post.innerHTML=html+end;post.hidden=false;dlg.classList.add('has-post')}else{post.innerHTML='';post.hidden=true;dlg.classList.remove('has-post')}}if(dlg.hidden)last=document.activeElement;{const REL={g50:['go','hs','citymakers','bofa'],go:['g50','hs','ta','ct'],hs:['g50','citymakers','go','bofa'],bofa:['citymakers','g50','hs','go'],citymakers:['bofa','g50','hs','go'],ta:['ct','go','hs','g50'],ct:['ta','go','hs','g50']};const ord=REL[key]||[];const list=window.P.filter(q=>q.pw&&q.pw!==key).sort((x,y)=>{const i=ord.indexOf(x.pw),j=ord.indexOf(y.pw);return (i<0?99:i)-(j<0?99:j)}).slice(0,4);document.getElementById('pwMore').innerHTML=list.map(miniHTML).join('')}document.querySelector('.pw-more').hidden=!window.P.some(q=>q.pw===key);
   document.getElementById('pwK').textContent=p.k;document.getElementById('pwT').textContent=p.t;
   {const el=document.getElementById('pwD');el.replaceChildren(...p.d.split('\n\n').map(t=>{const q=document.createElement('p');q.textContent=t;return q}))}document.getElementById('pwU').textContent=p.url||'';
