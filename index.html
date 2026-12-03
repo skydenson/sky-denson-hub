@@ -409,6 +409,19 @@ body.curl .pcurl{width:clamp(70px,9vw,120px);height:clamp(70px,9vw,120px)}
 .tl li:has(.pport)::before{display:none}
 .tl .pwv.pport{position:absolute;left:2px;top:-4px;margin:0;transform:translateX(-50%)!important;z-index:2}
 .pwb:hover .pwv.pport,.pwb:focus-visible .pwv.pport{transform:translateX(-50%) scale(1.12)!important}
+
+.pc-line.pc-mail{font-size:clamp(18px,2.4vw,23px);cursor:copy;position:relative;word-break:break-all}
+.pc-mail::after{content:attr(data-ok);position:absolute;right:0;bottom:calc(100% + 4px);font:600 12px Inter,system-ui,sans-serif;letter-spacing:.04em;color:#f6eedb;background:#1f3a5f;padding:4px 10px;border-radius:999px;opacity:0;transform:translateY(4px);transition:.25s;pointer-events:none}
+.pc-mail.ok::after{opacity:1;transform:none}
+@media(max-width:700px),(pointer:coarse){.pc-line.pc-mail{cursor:pointer}}
+.modal{overflow:auto}
+@media(max-width:620px){.pc-l{height:min(300px,34vh)!important}.pc-l svg{transform:none}}
+@media(max-height:760px){.modal{place-items:start center;padding-top:12px}}
+
+.tl li:has(.pport){padding-left:24px!important;padding-bottom:22px!important;min-height:0!important}
+.tl .pwv.pport{width:24px!important;height:24px!important;top:4px!important;border-width:2px!important;box-shadow:0 0 0 1.5px #4a361c!important}
+.tl .pwv.pport::after{background:radial-gradient(circle at 32% 28%,#ffffff40,transparent 40%)!important}
+.pwb:hover .pwv.pport,.pwb:focus-visible .pwv.pport{transform:translateX(-50%) scale(1.5)!important}
 </style>
 </head>
 <body>
@@ -638,7 +651,7 @@ body.curl .pcurl{width:clamp(70px,9vw,120px);height:clamp(70px,9vw,120px)}
   <div class="pc-wrap">
     <div class="pc">
       <div class="pc-l" aria-hidden="true">
-        <svg viewBox="0 0 300 380" preserveAspectRatio="xMidYMax slice">
+        <svg viewBox="0 0 300 380" preserveAspectRatio="xMidYMid slice">
           <defs><linearGradient id="pcSea" x1="0" y1="0" x2=".25" y2="1"><stop offset="0" stop-color="#071a33"/><stop offset=".28" stop-color="#0f3a63"/><stop offset=".55" stop-color="#14688f"/><stop offset=".75" stop-color="#1fa0ad"/><stop offset=".88" stop-color="#5fd0c0"/><stop offset="1" stop-color="#b8eedc"/></linearGradient>
           <radialGradient id="pcSun" cx=".85" cy=".1" r=".6"><stop offset="0" stop-color="#ffe7b0" stop-opacity=".45"/><stop offset="1" stop-color="#ffe7b0" stop-opacity="0"/></radialGradient>
           <linearGradient id="pcSand" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9d6ad"/><stop offset="1" stop-color="#f4e8cc"/></linearGradient></defs>
@@ -662,7 +675,7 @@ body.curl .pcurl{width:clamp(70px,9vw,120px);height:clamp(70px,9vw,120px)}
         
         <svg class="pc-comp" viewBox="-40 -40 80 80" aria-hidden="true"><circle r="34" fill="none" stroke="#b08d57" stroke-width="1.4"/><circle r="29" fill="none" stroke="#b08d57" stroke-width=".6"/><g stroke="#b08d57" stroke-width=".8"><path d="M0 -34V-27" transform="rotate(0.0)"/><path d="M0 -34V-30" transform="rotate(22.5)"/><path d="M0 -34V-27" transform="rotate(45.0)"/><path d="M0 -34V-30" transform="rotate(67.5)"/><path d="M0 -34V-27" transform="rotate(90.0)"/><path d="M0 -34V-30" transform="rotate(112.5)"/><path d="M0 -34V-27" transform="rotate(135.0)"/><path d="M0 -34V-30" transform="rotate(157.5)"/><path d="M0 -34V-27" transform="rotate(180.0)"/><path d="M0 -34V-30" transform="rotate(202.5)"/><path d="M0 -34V-27" transform="rotate(225.0)"/><path d="M0 -34V-30" transform="rotate(247.5)"/><path d="M0 -34V-27" transform="rotate(270.0)"/><path d="M0 -34V-30" transform="rotate(292.5)"/><path d="M0 -34V-27" transform="rotate(315.0)"/><path d="M0 -34V-30" transform="rotate(337.5)"/></g><g transform="rotate(35)"><path d="M0 -26 L5 0 L0 26 L-5 0Z" fill="#1f3a5f"/><path d="M0 -26 L5 0 L-5 0Z" fill="#b08d57"/><path d="M-20 0 L0 3.5 L20 0 L0 -3.5Z" fill="#c9b48a"/></g><circle r="2.4" fill="#f6eedb" stroke="#1f3a5f"/><text y="-36" font-size="8" text-anchor="middle" fill="#1f3a5f" font-family="Fraunces,serif" transform="translate(0 -2)">N</text></svg>
         <h2 id="mt" class="pc-to">Sky Denson</h2>
-        <a class="pc-line" href="mailto:bskydenson@gmail.com">bskydenson@gmail.com</a>
+        <a class="pc-line pc-mail" id="pcMail" href="mailto:bskydenson@gmail.com" title="Copy email">bskydenson@gmail.com</a>
         <span class="pc-line pc-blank"></span>
         <span class="pc-line pc-blank"></span>
       </div>
@@ -753,6 +766,7 @@ const md=$('#modal');document.querySelectorAll('[data-contact]').forEach(b=>b.ad
 $('#lkMail').addEventListener('click',e=>{e.preventDefault();md.classList.add('on');$('#cx').focus()});
 $('#cx').addEventListener('click',()=>md.classList.remove('on'));md.addEventListener('click',e=>{if(e.target===md)md.classList.remove('on')});
 addEventListener('keydown',e=>{if(e.key==='Escape')md.classList.remove('on')});
+$('#pcMail').addEventListener('click',async e=>{if(matchMedia('(max-width:700px),(pointer:coarse)').matches)return;e.preventDefault();const l=e.currentTarget;try{await navigator.clipboard.writeText('bskydenson@gmail.com');l.dataset.ok='Copied to clipboard'}catch{l.dataset.ok='Select to copy'}l.classList.add('ok');clearTimeout(l._t);l._t=setTimeout(()=>l.classList.remove('ok'),1800)});
 $('#pcCopy').addEventListener('click',async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText('bskydenson@gmail.com');b.textContent='Copied'}catch{b.textContent='bskydenson@gmail.com'}setTimeout(()=>b.textContent='Copy email',1800)});
 }
 /* hero boat: follows the cursor on the water, waves and a living wake */
