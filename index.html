@@ -275,7 +275,7 @@ body.peek .hot .copy{opacity:1}
 .ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:ew-resize;-webkit-appearance:none;appearance:none}
 .ba:has(input:focus-visible){outline:3px solid var(--brass);outline-offset:-3px}
 @media(pointer:coarse){.ba input{cursor:ew-resize}}
-.beach{position:relative;min-height:clamp(420px,calc(100svh - 270px),760px);}@media(max-width:600px){.beach{min-height:clamp(340px,calc(100svh - 300px),470px)}@media(hover:none){.beach{touch-action:none}}.beach-c,.beach-c *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.beach{position:relative;min-height:clamp(420px,calc(100svh - 270px),760px);}@media(max-width:600px){.beach{min-height:clamp(340px,calc(100svh - 300px),470px)}@media(hover:none){.beach{touch-action:pan-y}}.beach-c,.beach-c *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .beach-c{padding-top:44px!important}}.beach{overflow:hidden;background:#0d1f36}
 .beach>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
 .beach .fo{animation:fo 5.5s ease-in-out infinite}
@@ -803,6 +803,9 @@ let vis=true;function go(){aim();if(!run){run=true;requestAnimationFrame(tick)}}
 new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis)go()}).observe(sec);go();
 addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'&&!sec.contains(e.target))return;cx=e.clientX;cy=e.clientY;held=false;go()},{passive:true});
 sec.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')return;cx=e.clientX;cy=e.clientY;held=false;go()});
+let onWater=false;const isWater=(x,y)=>{const m=svg.getScreenCTM();if(!m)return false;const q=new DOMPoint(x,y).matrixTransform(m.inverse());return q.y<shore(Math.min(Math.max(q.x,60),W-60))-40};
+sec.addEventListener('touchstart',e=>{const t=e.touches[0];onWater=e.touches.length===1&&isWater(t.clientX,t.clientY)},{passive:true});
+sec.addEventListener('touchmove',e=>{if(onWater)e.preventDefault()},{passive:false});
 const lift=e=>{if(e.pointerType==='mouse')return;cx=null;held=true};
 sec.addEventListener('pointerup',lift);sec.addEventListener('pointercancel',lift);
 addEventListener('scroll',go,{passive:true});
