@@ -925,6 +925,17 @@ function close(){if(dlg.hidden||dlg.classList.contains('out'))return;
   dlg.classList.add('out');setTimeout(()=>{rope.remove();done()},560)}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-pw]');if(b&&(!b.closest('#pw')||b.closest('.pw-more'))){e.preventDefault();open(b.dataset.pw)}});
 dlg.querySelector('.pw-x').addEventListener('click',close);
+(()=>{const card=dlg.querySelector('.pw-card');let y0=null,dy=0,act=false;
+const reset=()=>{card.style.transition='transform .3s cubic-bezier(.2,.8,.3,1)';card.style.transform='';dlg.style.background='';setTimeout(()=>{card.style.transition=''},320)};
+card.addEventListener('touchstart',e=>{if(innerWidth>=900||e.touches.length>1)return;const v=dlg.querySelector('.pw-r'),vt=v?v.getBoundingClientRect().top:0;const t=e.touches[0];
+ if(card.scrollTop>2||t.clientY>vt)return;y0=t.clientY;dy=0;act=false},{passive:true});
+card.addEventListener('touchmove',e=>{if(y0==null)return;dy=e.touches[0].clientY-y0;if(dy<=0){if(act){card.style.transform=''}return}
+ act=true;e.preventDefault();card.style.transition='none';card.style.transform=`translateY(${dy}px)`;dlg.style.background=`rgba(7,18,36,${Math.max(.15,.77-dy/600)})`},{passive:false});
+card.addEventListener('touchend',()=>{if(y0==null)return;y0=null;if(!act)return;
+ if(dy>110){card.style.transition='transform .28s cubic-bezier(.4,0,1,1)';card.style.transform=`translateY(${innerHeight}px)`;
+  setTimeout(()=>{dlg.hidden=true;document.body.style.overflow='';document.getElementById('pwE').innerHTML='';document.getElementById('pwM').innerHTML='';card.style.transition='';card.style.transform='';dlg.style.background='';last&&last.focus()},290)}
+ else reset()});
+card.addEventListener('touchcancel',()=>{if(y0!=null){y0=null;reset()}});})();
 dlg.addEventListener('click',e=>{if(e.target===dlg)close();const l=e.target.closest('.load');if(l){l.parentElement.innerHTML=`<iframe src="${l.dataset.src}" title="Live site" loading="lazy"></iframe>`}});
 addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 addEventListener('hashchange',close);
