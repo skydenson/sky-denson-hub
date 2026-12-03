@@ -461,6 +461,7 @@ body.curl .pcurl{width:clamp(70px,9vw,120px);height:clamp(70px,9vw,120px)}
  .pp-duo{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,4vw,64px);padding:28px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 }
 @media(max-width:899px){.pp-txt{text-align:center}.pp-imgs{margin-top:18px}.pp-duo .pp-txt+.pp-txt{margin-top:28px}}
+.pp-sub{margin-top:26px}
 </style>
 </head>
 <body>
@@ -1010,7 +1011,7 @@ function open(key){const p=PW[key];if(!p)return;{const post=document.getElementB
  if(!b.h&&b.img&&rows.length){rows[rows.length-1].imgs.push(b.img);continue}rows.push({h:b.h,t:b.t,imgs:b.img?[b.img]:[]})}
  const ps=t=>t?t.split('\n\n').map(x=>`<p>${x}</p>`).join(''):'';let side=0,html='',duo=[];
  const flush=()=>{if(duo.length){html+=`<div class="pp-duo">${duo.map(r=>`<div class="pp-txt"><h3>${r.h}</h3>${ps(r.t)}</div>`).join('')}</div>`;duo=[]}};
- for(const r of rows){if(!r.imgs.length){duo.push(r);continue}flush();html+=`<section class="pp-row${side++%2?' flip':''}"><div class="pp-txt">${r.h?`<h3>${r.h}</h3>`:''}${ps(r.t)}</div><div class="pp-imgs">${r.imgs.map(i=>`<figure><div class="win" data-noport><img src="shots/${i}" alt="" loading="lazy"></div></figure>`).join('')}</div></section>`}
+ for(const r of rows){if(!r.imgs.length){duo.push(r);continue}flush();const F=i=>`<figure><div class="win" data-noport><img src="shots/${i}" alt="" loading="lazy"></div></figure>`;html+=`<section class="pp-row${side++%2?' flip':''}"><div class="pp-txt">${r.h?`<h3>${r.h}</h3>`:''}${ps(r.t)}${r.imgs.slice(1).map(i=>`<div class="pp-sub">${F(i)}</div>`).join('')}</div><div class="pp-imgs">${F(r.imgs[0])}</div></section>`}
  flush();post.innerHTML=html+end;post.hidden=false;dlg.classList.add('has-post')}else{post.innerHTML='';post.hidden=true;dlg.classList.remove('has-post')}}if(dlg.hidden)last=document.activeElement;{const REL={g50:['go','hs','citymakers','bofa'],go:['g50','hs','ta','ct'],hs:['g50','citymakers','go','bofa'],bofa:['citymakers','g50','hs','go'],citymakers:['bofa','g50','hs','go'],ta:['ct','go','hs','g50'],ct:['ta','go','hs','g50']};const ord=REL[key]||[];const list=window.P.filter(q=>q.pw&&q.pw!==key).sort((x,y)=>{const i=ord.indexOf(x.pw),j=ord.indexOf(y.pw);return (i<0?99:i)-(j<0?99:j)}).slice(0,4);document.getElementById('pwMore').innerHTML=list.map(miniHTML).join('')}document.querySelector('.pw-more').hidden=!window.P.some(q=>q.pw===key);
   document.getElementById('pwK').textContent=p.k;document.getElementById('pwT').textContent=p.t;
   {const el=document.getElementById('pwD');el.replaceChildren(...p.d.split('\n\n').map(t=>{const q=document.createElement('p');q.textContent=t;return q}))}document.getElementById('pwU').textContent=p.url||'';
