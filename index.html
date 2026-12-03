@@ -184,8 +184,8 @@ button{font:inherit;cursor:pointer}
 .lk{color:var(--mute);text-decoration:none;font-weight:400;background:linear-gradient(var(--brass),var(--brass)) 0 100%/0 2px no-repeat;padding-bottom:2px;transition:color .25s,background-size .35s}
 .sep{font-style:normal;color:var(--brass);margin:0 .55em}
 .lk:hover,.lk:focus-visible{color:light-dark(#1f3a5f,#efe4cc);background-size:100% 2px}
-.lk span{font-size:.7em;color:var(--brass)}
-@media(max-width:700px){.links{flex-direction:column;align-items:center;gap:12px;padding:8px 0 14px;text-align:center}.loc{font-size:14px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:var(--brass);gap:10px}.loc svg{width:15px;height:15px}.loc i{height:12px}.lkset{font-size:21px}.lk{color:light-dark(#1f3a5f,#efe4cc)}}
+.lk .ext{font-size:.7em;color:var(--brass)}
+@media(max-width:700px){.lk .ext{display:none}}@media(max-width:700px){.links{flex-direction:column;align-items:center;gap:12px;padding:8px 0 14px;text-align:center}.loc{font-size:14px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:var(--brass);gap:10px}.loc svg{width:15px;height:15px}.loc i{height:12px}.lkset{font-size:21px}.lk{color:light-dark(#1f3a5f,#efe4cc)}}
 .facts{font-size:clamp(22px,2.6vw,32px);display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));column-gap:40px}
 .facts div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:16px 0}
 .facts span{color:var(--mute)}.facts b{font-weight:500;text-align:right}
@@ -479,8 +479,8 @@ a.pc-line:hover{color:#8a6b3c}
     <div class="links">
       <p class="loc"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>New York</span><i aria-hidden="true"></i><span>Texas</span></p>
       <nav class="lkset" aria-label="Contact">
-        <a class="lk" href="https://www.linkedin.com/in/skydenson" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a><i class="sep" aria-hidden="true">·</i>
-        <a class="lk" href="mailto:bskydenson@gmail.com" title="bskydenson@gmail.com">Email</a><i class="sep" aria-hidden="true">·</i>
+        <a class="lk" href="https://www.linkedin.com/in/skydenson" target="_blank" rel="noopener">LinkedIn<span class="ext" aria-hidden="true"> ↗</span></a><i class="sep" aria-hidden="true">·</i>
+        <a class="lk" id="lkMail" href="mailto:bskydenson@gmail.com" title="bskydenson@gmail.com">Email</a><i class="sep" aria-hidden="true">·</i>
         <a class="lk" href="#resume">Resume</a>
       </nav>
     </div>
@@ -712,6 +712,7 @@ addEventListener('hashchange',route);route();
 
 /* contact */
 const md=$('#modal');document.querySelectorAll('[data-contact]').forEach(b=>b.addEventListener('click',()=>{md.classList.add('on');$('#cx').focus()}));
+$('#lkMail').addEventListener('click',e=>{if(matchMedia('(max-width:700px)').matches){e.preventDefault();md.classList.add('on');$('#cx').focus()}});
 $('#cx').addEventListener('click',()=>md.classList.remove('on'));md.addEventListener('click',e=>{if(e.target===md)md.classList.remove('on')});
 addEventListener('keydown',e=>{if(e.key==='Escape')md.classList.remove('on')});
 $('#pcCopy').addEventListener('click',async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText('bskydenson@gmail.com');b.textContent='Copied'}catch{b.textContent='bskydenson@gmail.com'}setTimeout(()=>b.textContent='Copy email',1800)});
