@@ -126,7 +126,24 @@ button{font:inherit;cursor:pointer}
 .pcard .cgo span{transition:transform .25s}
 .pcard:hover .cl b{color:var(--brass)}
 .pcard:hover .cgo span{transform:translateX(5px)}
-@media(max-width:760px){.pcard{grid-template-columns:1fr;gap:18px}.pcard .cl{order:2}.pcard .cl b{font-size:30px}}
+
+.pcard:nth-child(even){grid-template-columns:minmax(0,1.25fr) minmax(0,.8fr)}
+.pcard:nth-child(even) .cl{order:2}
+.pcard .cimg .ba{aspect-ratio:auto;height:100%;transition:none}
+.pcard .cimg .ba .line,.pcard .cimg .ba .grip{transition:left .12s linear}
+.pcard .cimg .ba .bef{transition:clip-path .12s linear}
+.pcard:hover .cimg .ba img{transform:none}
+.mgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 24px}
+.mcard{all:unset;box-sizing:border-box;cursor:pointer;display:grid;gap:6px;min-width:0}
+.mcard .mimg{display:block;aspect-ratio:1.7;overflow:hidden;border-radius:12px;border:4px solid var(--brass);box-shadow:0 14px 30px -18px #000c;background:#0b1830;margin-bottom:8px;transition:transform .3s cubic-bezier(.2,.8,.3,1)}
+.mcard img{width:100%;height:100%;object-fit:cover;display:block}
+.mcard b{font:500 20px/1.2 Fraunces,Georgia,serif;color:light-dark(#1f3a5f,#c6dcf6);transition:color .2s}
+.mcard small{font:600 11px/1.3 Inter,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--brass)}
+.mcard:hover .mimg,.mcard:focus-visible .mimg{transform:translateY(-4px)}
+.mcard:hover b{color:var(--brass)}
+.pw-more{border-top:1px solid var(--line)}
+@media(max-width:760px){.mgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px}.mcard b{font-size:16px}.mcard small{font-size:10px}}
+@media(max-width:760px){.pcard,.pcard:nth-child(even){grid-template-columns:1fr;gap:18px}.pcard .cl{order:2}.pcard .cl b{font-size:30px}}
 .pw-more{padding:28px 0 8px}
 .pw-more h3{font:500 clamp(26px,2.4vw,36px) Fraunces,Georgia,serif;color:light-dark(#1f3a5f,#c6dcf6);margin:0 0 22px}
 .pw-mount{width:100%;align-self:center}
@@ -564,7 +581,7 @@ a.pc-line:hover{color:#8a6b3c}
     <div class="pw-act" id="pwA"></div></div>
     <div class="pw-r"><div class="pw-mount" id="pwM"></div><div class="win browser pw-win" data-noport><div class="chrome"><span class="url" id="pwU"></span><span class="dots"><i></i><i></i><i></i></span></div><div class="pw-embed" id="pwE"></div></div></div>
     </div>
-    <section class="pw-more"><h3>More projects</h3><div class="cards" id="pwMore"></div></section>
+    <section class="pw-more"><h3>More projects</h3><div class="mgrid" id="pwMore"></div></section>
   </div>
 </div>
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mt">
@@ -612,7 +629,7 @@ a.pc-line:hover{color:#8a6b3c}
 {
 const $=s=>document.querySelector(s);
 const P=[
- {id:'galveston-2050',img:'g50-2050.jpg',sub:'Build Your Seawall, a community 3D visualizer',pw:'g50',w:'g50',t:'Galveston 2050',k:'Civic plan · Website · 3D tool',c:'Plan',pl:'Galveston, Texas',s:'In progress',u:'https://galveston2050.com',d:'A master plan and manifesto for the island. Its website opens with chapter one: build your own Seawall in 3D.'},
+ {id:'galveston-2050',img:'g50-2050.jpg',ba:1,sub:'Build Your Seawall, a community 3D visualizer',pw:'g50',w:'g50',t:'Galveston 2050',k:'Civic plan · Website · 3D tool',c:'Plan',pl:'Galveston, Texas',s:'In progress',u:'https://galveston2050.com',d:'A master plan and manifesto for the island. Its website opens with chapter one: build your own Seawall in 3D.'},
  {id:'galveston-online',img:'go-city.jpg',sub:'Downtown Galveston in 3D, in your browser',pw:'go',w:'go',t:'Galveston Online',k:'Browser game · 3D model',c:'Game',pl:'Galveston, Texas',s:'Live',u:'https://galveston.online',d:'Downtown Galveston in 3D. Fly over the island, inspect any building, then explore at street level.'},
  {id:'human-scaled',img:'hs-hero.jpg',sub:'A resource hub for walkable, beautiful towns',pw:'hs',w:'hs',t:'Human Scaled',k:'Videos · Resource hub',c:'Hub',pl:'Worldwide',s:'Live',u:'https://humanscaled.org',d:'Educational content connecting viewers to a hub of organizations, places, and a glossary for people who want walkable, beautiful, financially strong towns.'},
  {id:'bofa',img:'bofa-courtyard.jpg',bar:'bankofamerica.com',sub:'Second place senior living LIHTC proposal',pw:'bofa',w:'bofa',t:'Bank of America Affordable Housing Competition',k:'Competition · Team Leader · 2nd Place',c:'Competition',pl:'Las Vegas, Nevada',s:'Complete',u:'https://drive.google.com/file/d/1aNihC_FmxgxdE4JnY6f_O0DDoqKPJJYm/view?usp=drivesdk',d:'A 50 page LIHTC proposal, presentation and pro forma for senior living, easing affordability pressure in Las Vegas.'},
@@ -651,7 +668,10 @@ function mount(el,kind){
 
 /* home rows */
 const host=u=>/drive\.google/.test(u)?'drive.google.com':u.replace(/^https?:\/\//,'').replace(/\/$/,'');
-window.cardHTML=p=>`<button type="button" class="pcard" data-pw="${p.pw}" aria-haspopup="dialog" aria-label="${p.t}: ${p.sub}"><span class="cl"><span class="ck">${p.k}</span><b>${p.t.replace(' · Project 3500','')}</b><small>${p.sub}</small><span class="cgo">View project <span aria-hidden="true">→</span></span></span><div class="win browser" data-noport>${chrome(p.bar||host(p.u))}<div class="cimg"><img src="shots/${p.img}" alt="" loading="lazy"${p.pos?` style="object-position:${p.pos}"`:''}></div></div></button>`;
+window.cardHTML=p=>`<button type="button" class="pcard" data-pw="${p.pw}" aria-haspopup="dialog" aria-label="${p.t}: ${p.sub}"><span class="cl"><span class="ck">${p.k}</span><b>${p.t.replace(' · Project 3500','')}</b><small>${p.sub}</small><span class="cgo">View project <span aria-hidden="true">→</span></span></span><div class="win browser" data-noport>${chrome(p.bar||host(p.u))}<div class="cimg">${p.ba?`<div class="ba" style="--x:50%"><img src="shots/g50-2050.jpg" alt="" loading="lazy"><img class="bef" src="shots/g50-today.jpg" alt="" loading="lazy"><span class="tag l">2026</span><span class="tag r">2050</span><span class="line"></span><span class="grip" aria-hidden="true"><svg width="20" height="12" viewBox="0 0 20 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 1L1 6l5 5M14 1l5 5-5 5"/></svg></span></div>`:`<img src="shots/${p.img}" alt="" loading="lazy"${p.pos?` style="object-position:${p.pos}"`:''}>`}</div></div></button>`;
+window.miniHTML=p=>`<button type="button" class="mcard" data-pw="${p.pw}" aria-haspopup="dialog" aria-label="${p.t}"><span class="mimg"><img src="shots/${p.ba?'g50-2050.jpg':p.img}" alt="" loading="lazy"></span><b>${p.t.replace(' · Project 3500','')}</b><small>${p.k}</small></button>`;
+document.addEventListener('pointermove',e=>{const b=e.target.closest&&e.target.closest('.pcard .ba');if(b){const r=b.getBoundingClientRect();b.style.setProperty('--x',Math.max(4,Math.min(96,(e.clientX-r.left)/r.width*100))+'%')}});
+document.addEventListener('pointerout',e=>{const b=e.target.closest&&e.target.closest('.pcard .ba');if(b&&!b.contains(e.relatedTarget))b.style.setProperty('--x','50%')});
 window.P=P;$('#rows').innerHTML=P.map(cardHTML).join('');
 
 /* porthole cursor and emphasis */
@@ -846,7 +866,7 @@ const PW={
  bofa:{k:'Competition · 2025',t:'Bank of America Affordable Housing Competition',m:['Las Vegas, Nevada','Team Leader','2nd Place'],d:'Led the team that placed second with a 50 page LIHTC proposal, presentation and pro forma, covering tax credit structure, feasibility, equity and the needs of senior living to ease affordability pressure in Las Vegas.',url:'Final proposal',e:'<iframe src="https://drive.google.com/file/d/1aNihC_FmxgxdE4JnY6f_O0DDoqKPJJYm/preview" title="Bank of America Affordable Housing Competition proposal" loading="lazy" allow="autoplay"></iframe>',a:[['https://drive.google.com/file/d/1aNihC_FmxgxdE4JnY6f_O0DDoqKPJJYm/view?usp=drivesdk','Open the proposal ↗'],['https://business.bofa.com/en-us/content/affordable-housing-challenge.html','About the competition ↗']]}
 };
 let last=null;
-function open(key){const p=PW[key];if(!p)return;if(dlg.hidden)last=document.activeElement;document.getElementById('pwMore').innerHTML=window.P.filter(q=>q.pw&&q.pw!==key).map(cardHTML).join('');document.querySelector('.pw-more').hidden=!window.P.some(q=>q.pw===key);
+function open(key){const p=PW[key];if(!p)return;if(dlg.hidden)last=document.activeElement;document.getElementById('pwMore').innerHTML=window.P.filter(q=>q.pw&&q.pw!==key).map(miniHTML).join('');document.querySelector('.pw-more').hidden=!window.P.some(q=>q.pw===key);
   document.getElementById('pwK').textContent=p.k;document.getElementById('pwT').textContent=p.t;
   document.getElementById('pwD').textContent=p.d;document.getElementById('pwU').textContent=p.url||'';
   const pm=document.getElementById('pwM'),pwin=dlg.querySelector('.pw-win');pm.innerHTML='';if(p.mount){pwin.style.display='none';pm.style.display='';mount(pm,p.mount)}else{pwin.style.display='';pm.style.display='none';document.getElementById('pwE').innerHTML=p.e}dlg.classList.toggle('wide',!!p.wide);const bx=dlg.querySelector('.pw-ba');if(bx){const r=bx.querySelector('input');r.addEventListener('input',()=>bx.style.setProperty('--x',r.value+'%'))}
