@@ -437,6 +437,10 @@ body.curl .pcurl{width:clamp(70px,9vw,120px);height:clamp(70px,9vw,120px)}
 .pw-post h3{text-align:center}
 .pw-post h3~p{text-align:center}
 @media(max-width:899px){.pw .pw-post{padding-left:0!important;padding-right:0!important}.pw-post h3{font-size:clamp(30px,9vw,38px)}}
+
+.pw-head{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:16px;row-gap:4px}
+.pw-head h2{margin:0}
+.pw-head .pw-k{margin:0;display:inline-flex}
 </style>
 </head>
 <body>
@@ -652,8 +656,7 @@ body.curl .pcurl{width:clamp(70px,9vw,120px);height:clamp(70px,9vw,120px)}
   <div class="pw-card">
     <button type="button" class="pw-x" aria-label="Close"><svg viewBox="-22 -22 44 44" aria-hidden="true"><path d="M10.00 0.00L17.00 0.00"/><circle cx="18.60" cy="0.00" r="2"/><path d="M7.07 7.07L12.02 12.02"/><circle cx="13.15" cy="13.15" r="2"/><path d="M0.00 10.00L0.00 17.00"/><circle cx="0.00" cy="18.60" r="2"/><path d="M-7.07 7.07L-12.02 12.02"/><circle cx="-13.15" cy="13.15" r="2"/><path d="M-10.00 0.00L-17.00 0.00"/><circle cx="-18.60" cy="0.00" r="2"/><path d="M-7.07 -7.07L-12.02 -12.02"/><circle cx="-13.15" cy="-13.15" r="2"/><path d="M-0.00 -10.00L-0.00 -17.00"/><circle cx="-0.00" cy="-18.60" r="2"/><path d="M7.07 -7.07L12.02 -12.02"/><circle cx="13.15" cy="-13.15" r="2"/><circle r="12" fill="none" stroke-width="2.4"/><path d="M-5 -5L5 5M5 -5L-5 5" stroke-width="2.4"/></svg></button>
     <div class="pw-top">
-    <div class="pw-l"><p class="pw-k"><span id="pwK"></span></p>
-    <h2 id="pwT"></h2>
+    <div class="pw-l"><div class="pw-head"><h2 id="pwT"></h2><p class="pw-k"><span id="pwK"></span></p></div>
     <div class="pw-rope" aria-hidden="true"></div>
     <div class="pw-d" id="pwD"></div>
     <div class="pw-act" id="pwA"></div></div>
