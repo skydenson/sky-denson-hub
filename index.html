@@ -945,6 +945,7 @@ function close(){if(dlg.hidden||dlg.classList.contains('out'))return;
   dlg.classList.add('out');setTimeout(()=>{rope.remove();done()},560)}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-pw]');if(b&&(!b.closest('#pw')||b.closest('.pw-more'))){e.preventDefault();open(b.dataset.pw)}});
 dlg.querySelector('.pw-x').addEventListener('click',close);
+document.querySelector('.tnav a[href="#home"]')?.addEventListener('click',e=>{if(location.hash==='#resume'){e.preventDefault();document.querySelector('.bar .mark').click()}});
 document.getElementById('pwAll').addEventListener('click',()=>{last=null;close();setTimeout(()=>{const r=document.getElementById('rows');if(r){const y=r.getBoundingClientRect().top+scrollY-140;scrollTo({top:y,behavior:'smooth'})}},600)});
 (()=>{const card=dlg.querySelector('.pw-card');let y0=null,dy=0,act=false;
 const reset=()=>{card.style.transition='transform .3s cubic-bezier(.2,.8,.3,1)';card.style.transform='';dlg.style.background='';setTimeout(()=>{card.style.transition=''},320)};
