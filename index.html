@@ -447,6 +447,20 @@ body.curl .pcurl{width:clamp(70px,9vw,120px);height:clamp(70px,9vw,120px)}
 .pw-head{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:16px;row-gap:4px}
 .pw-head h2{margin:0}
 .pw-head .pw-k{margin:0;display:inline-flex}
+
+.pp-row,.pp-duo{margin:0 0 clamp(36px,5vw,64px)}
+.pp-imgs{display:grid;gap:18px}.pp-imgs figure{margin:0}
+.pp-txt h3{margin-top:0!important}
+@media(min-width:900px){
+ .pw.has-post .pw-top{height:auto;min-height:0;padding-bottom:8px}
+ .pw.has-post .pw-post{max-width:1240px;margin:0 auto;padding:24px clamp(32px,5vw,80px) 8px}
+ .pp-row{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)!important}.pp-row.flip{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)!important}
+ .pp-row{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.25fr);gap:clamp(36px,4vw,64px);align-items:center}
+ .pp-row.flip{grid-template-columns:minmax(0,1.25fr) minmax(0,.85fr)}.pp-row.flip .pp-txt{order:2}
+ .pp-row .pp-txt h3,.pp-row .pp-txt p,.pp-duo h3,.pp-duo p{text-align:left!important}
+ .pp-duo{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,4vw,64px);padding:28px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+}
+@media(max-width:899px){.pp-txt{text-align:center}.pp-imgs{margin-top:18px}.pp-duo .pp-txt+.pp-txt{margin-top:28px}}
 </style>
 </head>
 <body>
@@ -992,8 +1006,12 @@ const PW={
  bofa:{k:'Competition · 2025',t:'Bank of America Affordable Housing Competition',m:['Las Vegas, Nevada','Team Leader','2nd Place'],d:'Led the team that placed second with a 50 page LIHTC proposal, presentation and pro forma, covering tax credit structure, feasibility, equity and the needs of senior living to ease affordability pressure in Las Vegas.',url:'Final proposal',e:'<iframe src="https://drive.google.com/file/d/1aNihC_FmxgxdE4JnY6f_O0DDoqKPJJYm/preview" title="Bank of America Affordable Housing Competition proposal" loading="lazy" allow="autoplay"></iframe>',a:[['https://drive.google.com/file/d/1aNihC_FmxgxdE4JnY6f_O0DDoqKPJJYm/view?usp=drivesdk','Open the proposal ↗'],['https://business.bofa.com/en-us/content/affordable-housing-challenge.html','About the competition ↗']]}
 };
 let last=null;
-function open(key){const p=PW[key];if(!p)return;{const post=document.getElementById('pwPost'),u=(p.a&&p.a[0]&&p.a[0][0])||'#';if(p.blog){post.innerHTML=p.blog.map(b=>{if(b.cta)return b.cta===1?`<p class="pp-cta"><a class="btn solid" href="${u}" target="_blank" rel="noopener">Try ${p.t} <span aria-hidden="true">↗</span></a></p>`:`<div class="pp-end"><h3>See it for yourself</h3><a class="btn solid" href="${u}" target="_blank" rel="noopener">Open ${p.t} <span aria-hidden="true">↗</span></a></div>`;
- return (b.h?`<h3>${b.h}</h3>`:'')+(b.t?b.t.split('\n\n').map(x=>`<p>${x}</p>`).join(''):'')+(b.img?`<figure><div class="win" data-noport><img src="shots/${b.img}" alt="" loading="lazy"></div>${b.cap?`<figcaption>${b.cap}</figcaption>`:''}</figure>`:'')}).join('');post.hidden=false}else{post.innerHTML='';post.hidden=true}}if(dlg.hidden)last=document.activeElement;{const REL={g50:['go','hs','citymakers','bofa'],go:['g50','hs','ta','ct'],hs:['g50','citymakers','go','bofa'],bofa:['citymakers','g50','hs','go'],citymakers:['bofa','g50','hs','go'],ta:['ct','go','hs','g50'],ct:['ta','go','hs','g50']};const ord=REL[key]||[];const list=window.P.filter(q=>q.pw&&q.pw!==key).sort((x,y)=>{const i=ord.indexOf(x.pw),j=ord.indexOf(y.pw);return (i<0?99:i)-(j<0?99:j)}).slice(0,4);document.getElementById('pwMore').innerHTML=list.map(miniHTML).join('')}document.querySelector('.pw-more').hidden=!window.P.some(q=>q.pw===key);
+function open(key){const p=PW[key];if(!p)return;{const post=document.getElementById('pwPost'),u=(p.a&&p.a[0]&&p.a[0][0])||'#';if(p.blog){const rows=[];let end='';for(const b of p.blog){if(b.cta){if(b.cta===2)end=`<div class="pp-end"><h3>See it for yourself</h3><a class="btn solid" href="${u}" target="_blank" rel="noopener">Open ${p.t} <span aria-hidden="true">↗</span></a></div>`;continue}
+ if(!b.h&&b.img&&rows.length){rows[rows.length-1].imgs.push(b.img);continue}rows.push({h:b.h,t:b.t,imgs:b.img?[b.img]:[]})}
+ const ps=t=>t?t.split('\n\n').map(x=>`<p>${x}</p>`).join(''):'';let side=0,html='',duo=[];
+ const flush=()=>{if(duo.length){html+=`<div class="pp-duo">${duo.map(r=>`<div class="pp-txt"><h3>${r.h}</h3>${ps(r.t)}</div>`).join('')}</div>`;duo=[]}};
+ for(const r of rows){if(!r.imgs.length){duo.push(r);continue}flush();html+=`<section class="pp-row${side++%2?' flip':''}"><div class="pp-txt">${r.h?`<h3>${r.h}</h3>`:''}${ps(r.t)}</div><div class="pp-imgs">${r.imgs.map(i=>`<figure><div class="win" data-noport><img src="shots/${i}" alt="" loading="lazy"></div></figure>`).join('')}</div></section>`}
+ flush();post.innerHTML=html+end;post.hidden=false;dlg.classList.add('has-post')}else{post.innerHTML='';post.hidden=true;dlg.classList.remove('has-post')}}if(dlg.hidden)last=document.activeElement;{const REL={g50:['go','hs','citymakers','bofa'],go:['g50','hs','ta','ct'],hs:['g50','citymakers','go','bofa'],bofa:['citymakers','g50','hs','go'],citymakers:['bofa','g50','hs','go'],ta:['ct','go','hs','g50'],ct:['ta','go','hs','g50']};const ord=REL[key]||[];const list=window.P.filter(q=>q.pw&&q.pw!==key).sort((x,y)=>{const i=ord.indexOf(x.pw),j=ord.indexOf(y.pw);return (i<0?99:i)-(j<0?99:j)}).slice(0,4);document.getElementById('pwMore').innerHTML=list.map(miniHTML).join('')}document.querySelector('.pw-more').hidden=!window.P.some(q=>q.pw===key);
   document.getElementById('pwK').textContent=p.k;document.getElementById('pwT').textContent=p.t;
   {const el=document.getElementById('pwD');el.replaceChildren(...p.d.split('\n\n').map(t=>{const q=document.createElement('p');q.textContent=t;return q}))}document.getElementById('pwU').textContent=p.url||'';
   const pm=document.getElementById('pwM'),pwin=dlg.querySelector('.pw-win');pm.innerHTML='';if(p.mount){pwin.style.display='none';pm.style.display='';mount(pm,p.mount)}else{pwin.style.display='';pm.style.display='none';document.getElementById('pwE').innerHTML=p.e}dlg.classList.toggle('wide',!!p.wide);const bx=dlg.querySelector('.pw-ba');if(bx){const r=bx.querySelector('input');r.addEventListener('input',()=>bx.style.setProperty('--x',r.value+'%'))}
