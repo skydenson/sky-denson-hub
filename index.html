@@ -85,9 +85,9 @@ button{font:inherit;cursor:pointer}
  .pw .pw-more{padding:clamp(40px,6vh,72px) clamp(100px,7vw,120px) 80px clamp(32px,5vw,80px)}
  .pw-x{position:fixed!important}
  @keyframes pwPage{from{opacity:0;transform:translateY(24px)}}
- .pw-l{align-self:center;overflow:auto;max-height:100%}
+ .pw-l{align-self:center;overflow:auto;max-height:100%;padding:6px 8px 14px 0;box-sizing:border-box}
  .pw-l h2{font-size:clamp(34px,3.6vw,56px)}
- .pw-l .pw-d{font-size:clamp(17px,1.35vw,21px)}
+ .pw-l .pw-d{font-size:max(15px,min(clamp(17px,1.3vw,20px),2.55vh));line-height:1.55}
  .pw-act{justify-content:flex-start;margin-top:26px}
  .pw-r{min-height:0;display:flex}
  .pw-r .pw-win{flex:1;display:flex;flex-direction:column;min-height:0}
@@ -104,7 +104,7 @@ button{font:inherit;cursor:pointer}
 .pw.wide .pw-embed{aspect-ratio:1536/695;background:#cfe4ea}
 .pw-ba{position:absolute!important;inset:0;aspect-ratio:auto!important}
 @media(min-width:900px){
- .pw.wide .pw-top{grid-template-columns:minmax(340px,1fr) 1.75fr!important}
+ .pw.wide .pw-top{grid-template-columns:minmax(420px,1.35fr) 1.55fr!important}
  .pw.wide .pw-r{align-items:center}
  .pw.wide .pw-r .pw-win{flex:1;flex-direction:column}
  .pw.wide .pw-r .pw-embed{flex:none;aspect-ratio:1536/695}
@@ -355,7 +355,8 @@ footer .btn{border-color:#efe4cc;color:#efe4cc}footer .btn:hover{background:var(
 .cv h2{font-size:28px;margin:0 0 14px}.cv h2.cv-h2{margin-top:16px}
 .tl{list-style:none;margin:0 0 24px;padding:0;position:relative}.tl::before{content:"";position:absolute;left:2px;transform:translateX(-50%);top:0;bottom:0;width:6px;border-radius:3px;background:linear-gradient(90deg,#00000059,#0000 35%,#ffffff26 50%,#0000 65%,#00000059),repeating-linear-gradient(32deg,#3e2d18 0 1px,#95754a 1px 3.5px,#b8975f 3.5px 4.5px,#7d6038 4.5px 6px);box-shadow:0 0 2px #0004}
 .tl li{position:relative;padding:0 0 22px 24px}
-.tl .where{display:block;margin-top:2px;font-size:15px;color:var(--mute)}
+.tl .where{display:block;margin-top:1px;font-size:15px;line-height:1.4;color:light-dark(#2a3f5c,#dfe7f1)}
+.tl b{line-height:1.35}.tl b .role{margin-top:2px!important}
 .tl li::before{content:"";position:absolute;z-index:1;left:2px;transform:translateX(-50%);box-sizing:border-box;top:6px;width:20px;height:20px;border-radius:50%;background:var(--sand);border:3px solid var(--pri)}
 .tl b{display:block;font-size:18px;font-weight:600}.rl{color:var(--pri);text-decoration:underline;text-decoration-color:var(--brass);text-underline-offset:4px;text-decoration-thickness:2px}.rl:hover{color:var(--brassd)}.rl.cr{color:inherit}.rl.cr:hover{color:var(--brassd)}.tl span{color:var(--mute);font-size:15px}.tl b .role{display:block;color:inherit;font-size:inherit;margin-top:4px}
 /* modal */
@@ -393,6 +394,16 @@ a.pc-line:hover{color:#8a6b3c}
 .pcurl::after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,#e6d8b8 0%,#fbf6ea 26%,#efe3c6 40%,#b9a477 50%,transparent 50%)}
 body.curl .pcurl{width:clamp(70px,9vw,120px);height:clamp(70px,9vw,120px)}
 @media(prefers-reduced-motion:reduce),(hover:none){.pcurl{display:none}}
+
+.tl .pwv.pport{width:46px;height:46px;margin-left:10px;vertical-align:middle;transform:none;border-radius:50%;overflow:hidden;position:relative;background:#0b1830;border:3px solid var(--brass);box-shadow:0 0 0 2px #4a361c,inset 0 0 0 2px #0b1830,0 6px 14px -6px #000c;box-sizing:border-box;transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
+.tl .pwv.pport img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.tl .pwv.pport::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 32% 28%,#ffffff55,transparent 38%),radial-gradient(circle,transparent 60%,#0008 100%);pointer-events:none}
+.tl .pwv.pport .ph-c{display:grid;place-items:center;width:100%;height:100%;color:var(--brass)}.tl .pwv.pport .ph-c svg{width:70%;height:70%}
+.pwb:hover .pwv.pport,.pwb:focus-visible .pwv.pport{transform:scale(1.12)!important}.pwb:hover .pwv.pport img{transform:scale(1.15)}
+
+@media(min-width:761px){.mgrid>.mcard:nth-child(n+4){display:none}}
+.pw-all{display:flex;justify-content:flex-end;margin-top:28px}
+.pw-all .btn{background:#b08d57;border-color:#b08d57;color:#152841;font-weight:600}.pw-all .btn:hover{background:#efe4cc;border-color:#efe4cc}
 </style>
 </head>
 <body>
@@ -545,18 +556,18 @@ body.curl .pcurl{width:clamp(70px,9vw,120px);height:clamp(70px,9vw,120px)}
         <h2>Education</h2>
         <ul class="tl"><li><b>New York University, Schack Institute</b><span>MS in Real Estate Development</span></li><li><b>University of Nevada, Las Vegas</b><span>BS in Business Administration, Real Estate<br>BS in Business Administration, Finance</span></li></ul>
         <h2 class="cv-h2">Project work</h2>
-        <ul class="tl"><li><b><button type="button" class="pwb" aria-haspopup="dialog" data-pw="uli"><span class="pwt">ULI Hines Student Competition</span> <span class="pwv" aria-hidden="true"><svg viewBox="-20 -20 40 40"><circle r="17" fill="none" stroke="currentColor" stroke-width="2"/><circle r="12.5" fill="none" stroke="currentColor" stroke-width=".9" opacity=".6"/><path d="M0 -17v4M0 13v4M-17 0h4M13 0h4" stroke="currentColor" stroke-width="1.6"/><path d="M0 -11 L3.6 0 L0 11 L-3.6 0Z" fill="currentColor" opacity=".45"/><path d="M0 -11 L3.6 0 L-3.6 0Z" fill="currentColor"/><circle r="1.6" fill="currentColor"/></svg></span></button></b><span>Indianapolis, IN · 2027</span></li><li><b><button type="button" class="pwb" aria-haspopup="dialog" data-pw="g50"><span class="pwt">Galveston 2050</span> <span class="pwv" aria-hidden="true"><svg viewBox="-20 -20 40 40"><circle r="17" fill="none" stroke="currentColor" stroke-width="2"/><circle r="12.5" fill="none" stroke="currentColor" stroke-width=".9" opacity=".6"/><path d="M0 -17v4M0 13v4M-17 0h4M13 0h4" stroke="currentColor" stroke-width="1.6"/><path d="M0 -11 L3.6 0 L0 11 L-3.6 0Z" fill="currentColor" opacity=".45"/><path d="M0 -11 L3.6 0 L-3.6 0Z" fill="currentColor"/><circle r="1.6" fill="currentColor"/></svg></span></button></b><span>Galveston, TX · 2026 to 2027</span></li><li><b><button type="button" class="pwb" aria-haspopup="dialog" data-pw="citymakers"><span class="pwt">INTBAU Summer Studio</span> <span class="pwv" aria-hidden="true"><svg viewBox="-20 -20 40 40"><circle r="17" fill="none" stroke="currentColor" stroke-width="2"/><circle r="12.5" fill="none" stroke="currentColor" stroke-width=".9" opacity=".6"/><path d="M0 -17v4M0 13v4M-17 0h4M13 0h4" stroke="currentColor" stroke-width="1.6"/><path d="M0 -11 L3.6 0 L0 11 L-3.6 0Z" fill="currentColor" opacity=".45"/><path d="M0 -11 L3.6 0 L-3.6 0Z" fill="currentColor"/><circle r="1.6" fill="currentColor"/></svg></span></button></b><span>Charleston, SC · 2026</span></li><li><b><button type="button" class="pwb" aria-haspopup="dialog" data-pw="bofa"><span class="pwt">Bank of America Affordable Housing Competition</span> <span class="pwv" aria-hidden="true"><svg viewBox="-20 -20 40 40"><circle r="17" fill="none" stroke="currentColor" stroke-width="2"/><circle r="12.5" fill="none" stroke="currentColor" stroke-width=".9" opacity=".6"/><path d="M0 -17v4M0 13v4M-17 0h4M13 0h4" stroke="currentColor" stroke-width="1.6"/><path d="M0 -11 L3.6 0 L0 11 L-3.6 0Z" fill="currentColor" opacity=".45"/><path d="M0 -11 L3.6 0 L-3.6 0Z" fill="currentColor"/><circle r="1.6" fill="currentColor"/></svg></span></button></b><span>Team Leader &amp; 2nd Place Recipient<br>Las Vegas, NV · 2025</span></li></ul>
+        <ul class="tl"><li><b><button type="button" class="pwb" aria-haspopup="dialog" data-pw="uli"><span class="pwt">ULI Hines Student Competition</span> <span class="pwv pport" aria-hidden="true"><i class="ph-c"><svg viewBox="-20 -20 40 40"><circle r="17" fill="none" stroke="currentColor" stroke-width="2"/><circle r="12.5" fill="none" stroke="currentColor" stroke-width=".9" opacity=".6"/><path d="M0 -17v4M0 13v4M-17 0h4M13 0h4" stroke="currentColor" stroke-width="1.6"/><path d="M0 -11 L3.6 0 L0 11 L-3.6 0Z" fill="currentColor" opacity=".45"/><path d="M0 -11 L3.6 0 L-3.6 0Z" fill="currentColor"/><circle r="1.6" fill="currentColor"/></svg></i></span></button></b><span>Indianapolis, IN · 2027</span></li><li><b><button type="button" class="pwb" aria-haspopup="dialog" data-pw="g50"><span class="pwt">Galveston 2050</span> <span class="pwv pport" aria-hidden="true"><img src="shots/g50-2050.jpg" alt="" loading="lazy"></span></button></b><span>Galveston, TX · 2026 to 2027</span></li><li><b><button type="button" class="pwb" aria-haspopup="dialog" data-pw="citymakers"><span class="pwt">INTBAU Summer Studio</span> <span class="pwv pport" aria-hidden="true"><img src="shots/p3500-greenspace.jpg" alt="" loading="lazy"></span></button></b><span>Charleston, SC · 2026</span></li><li><b><button type="button" class="pwb" aria-haspopup="dialog" data-pw="bofa"><span class="pwt">Bank of America Affordable Housing Competition</span> <span class="pwv pport" aria-hidden="true"><img src="shots/bofa-courtyard.jpg" alt="" loading="lazy"></span></button></b><span>Team Leader &amp; 2nd Place Recipient<br>Las Vegas, NV · 2025</span></li></ul>
       </div>
       <div>
         <h2>Experience</h2>
         <ul class="tl">
           <li><b><a class="rl" href="#home">Independent projects →</a></b><span>Galveston 2050, Galveston Online, Human Scaled, Travel Atlas and Contacts.</span></li>
           <li><b><a class="rl" href="https://galvestonbayproperties.com">Galveston Bay Properties ↗</a><br><span class="role">Executive Associate</span></b><span class="where">Galveston, Texas</span></li>
-          <li><b><a class="rl" href="https://boringcompany.com/">The Boring Company ↗</a><br><span class="role">Land Acquisition</span></b></li>
+          <li><b><a class="rl" href="https://boringcompany.com/">The Boring Company ↗</a><br><span class="role">Land Acquisition</span></b><span class="where">Las Vegas, Nevada</span></li>
           <li><b><a class="rl" href="https://www.howardhughes.com/">Howard Hughes ↗</a><br><span class="role">Land Development</span></b><span class="where">The Woodlands, Texas</span></li>
-          <li><b><a class="rl" href="https://www.valtuscapital.com/">Valtus Capital ↗</a><br><span class="role">Investment Analyst Intern</span></b></li>
+          <li><b><a class="rl" href="https://www.valtuscapital.com/">Valtus Capital ↗</a><br><span class="role">Investment Analyst Intern</span></b><span class="where">Las Vegas, Nevada</span></li>
           <li><b><a class="rl" href="https://visitgalveston.com/" target="_blank" rel="noopener">Galveston Park Board / Visit Galveston ↗</a><br><span class="role">Parks Intern &amp; Certified Tourism Ambassador</span></b><span class="where">Galveston, Texas</span></li>
-          <li><b><a class="rl" href="https://www.facebook.com/share/1KpDaAL9ee/" target="_blank" rel="noopener">Tor Store ↗</a><br><span class="role">General Manager</span></b></li>
+          <li><b><a class="rl" href="https://www.facebook.com/share/1KpDaAL9ee/" target="_blank" rel="noopener">Tor Store ↗</a><br><span class="role">General Manager</span></b><span class="where">Galveston, Texas</span></li>
           <li><b><a class="rl" href="https://www.facebook.com/TheBinStoreGalv/">The Bin Store ↗</a><br><span class="role">Founding Team</span></b><span class="where">Galveston, Texas</span></li>
           <li><b>Entrepreneur</b><span>Founded first businesses at age 16.</span></li>
         </ul>
@@ -615,7 +626,7 @@ body.curl .pcurl{width:clamp(70px,9vw,120px);height:clamp(70px,9vw,120px)}
     <div class="pw-act" id="pwA"></div></div>
     <div class="pw-r"><div class="pw-mount" id="pwM"></div><div class="win browser pw-win" data-noport><div class="chrome"><span class="url" id="pwU"></span><span class="dots"><i></i><i></i><i></i></span></div><div class="pw-embed" id="pwE"></div></div></div>
     </div>
-    <section class="pw-more"><h3>More projects</h3><div class="mgrid" id="pwMore"></div></section>
+    <section class="pw-more"><h3>More projects</h3><div class="mgrid" id="pwMore"></div><div class="pw-all"><button type="button" class="btn solid" id="pwAll">All projects <span aria-hidden="true">→</span></button></div></section>
   </div>
 </div>
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mt">
@@ -913,7 +924,7 @@ const PW={
  bofa:{k:'Competition · 2025',t:'Bank of America Affordable Housing Competition',m:['Las Vegas, Nevada','Team Leader','2nd Place'],d:'Led the team that placed second with a 50 page LIHTC proposal, presentation and pro forma, covering tax credit structure, feasibility, equity and the needs of senior living to ease affordability pressure in Las Vegas.',url:'Final proposal',e:'<iframe src="https://drive.google.com/file/d/1aNihC_FmxgxdE4JnY6f_O0DDoqKPJJYm/preview" title="Bank of America Affordable Housing Competition proposal" loading="lazy" allow="autoplay"></iframe>',a:[['https://drive.google.com/file/d/1aNihC_FmxgxdE4JnY6f_O0DDoqKPJJYm/view?usp=drivesdk','Open the proposal ↗'],['https://business.bofa.com/en-us/content/affordable-housing-challenge.html','About the competition ↗']]}
 };
 let last=null;
-function open(key){const p=PW[key];if(!p)return;if(dlg.hidden)last=document.activeElement;document.getElementById('pwMore').innerHTML=window.P.filter(q=>q.pw&&q.pw!==key).map(miniHTML).join('');document.querySelector('.pw-more').hidden=!window.P.some(q=>q.pw===key);
+function open(key){const p=PW[key];if(!p)return;if(dlg.hidden)last=document.activeElement;{const REL={g50:['go','hs','citymakers','bofa'],go:['g50','hs','ta','ct'],hs:['g50','citymakers','go','bofa'],bofa:['citymakers','g50','hs','go'],citymakers:['bofa','g50','hs','go'],ta:['ct','go','hs','g50'],ct:['ta','go','hs','g50']};const ord=REL[key]||[];const list=window.P.filter(q=>q.pw&&q.pw!==key).sort((x,y)=>{const i=ord.indexOf(x.pw),j=ord.indexOf(y.pw);return (i<0?99:i)-(j<0?99:j)}).slice(0,4);document.getElementById('pwMore').innerHTML=list.map(miniHTML).join('')}document.querySelector('.pw-more').hidden=!window.P.some(q=>q.pw===key);
   document.getElementById('pwK').textContent=p.k;document.getElementById('pwT').textContent=p.t;
   {const el=document.getElementById('pwD');el.replaceChildren(...p.d.split('\n\n').map(t=>{const q=document.createElement('p');q.textContent=t;return q}))}document.getElementById('pwU').textContent=p.url||'';
   const pm=document.getElementById('pwM'),pwin=dlg.querySelector('.pw-win');pm.innerHTML='';if(p.mount){pwin.style.display='none';pm.style.display='';mount(pm,p.mount)}else{pwin.style.display='';pm.style.display='none';document.getElementById('pwE').innerHTML=p.e}dlg.classList.toggle('wide',!!p.wide);const bx=dlg.querySelector('.pw-ba');if(bx){const r=bx.querySelector('input');r.addEventListener('input',()=>bx.style.setProperty('--x',r.value+'%'))}
@@ -929,6 +940,7 @@ function close(){if(dlg.hidden||dlg.classList.contains('out'))return;
   dlg.classList.add('out');setTimeout(()=>{rope.remove();done()},560)}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-pw]');if(b&&(!b.closest('#pw')||b.closest('.pw-more'))){e.preventDefault();open(b.dataset.pw)}});
 dlg.querySelector('.pw-x').addEventListener('click',close);
+document.getElementById('pwAll').addEventListener('click',()=>{last=null;close();setTimeout(()=>{const r=document.getElementById('rows');if(r){const y=r.getBoundingClientRect().top+scrollY-140;scrollTo({top:y,behavior:'smooth'})}},600)});
 (()=>{const card=dlg.querySelector('.pw-card');let y0=null,dy=0,act=false;
 const reset=()=>{card.style.transition='transform .3s cubic-bezier(.2,.8,.3,1)';card.style.transform='';dlg.style.background='';setTimeout(()=>{card.style.transition=''},320)};
 card.addEventListener('touchstart',e=>{if(innerWidth>=900||e.touches.length>1)return;const v=dlg.querySelector('.pw-r'),vt=v?v.getBoundingClientRect().top:0;const t=e.touches[0];
