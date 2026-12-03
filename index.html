@@ -647,7 +647,7 @@ body.curl .pcurl{width:clamp(70px,9vw,120px);height:clamp(70px,9vw,120px)}
   <div class="pc-wrap">
     <div class="pc">
       <div class="pc-l" aria-hidden="true">
-        <svg viewBox="0 0 300 380" preserveAspectRatio="xMidYMid slice">
+        <svg viewBox="0 0 300 380" preserveAspectRatio="xMidYMax slice">
           <defs><linearGradient id="pcSea" x1="0" y1="0" x2=".25" y2="1"><stop offset="0" stop-color="#071a33"/><stop offset=".28" stop-color="#0f3a63"/><stop offset=".55" stop-color="#14688f"/><stop offset=".75" stop-color="#1fa0ad"/><stop offset=".88" stop-color="#5fd0c0"/><stop offset="1" stop-color="#b8eedc"/></linearGradient>
           <radialGradient id="pcSun" cx=".85" cy=".1" r=".6"><stop offset="0" stop-color="#ffe7b0" stop-opacity=".45"/><stop offset="1" stop-color="#ffe7b0" stop-opacity="0"/></radialGradient>
           <linearGradient id="pcSand" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9d6ad"/><stop offset="1" stop-color="#f4e8cc"/></linearGradient></defs>
@@ -763,12 +763,12 @@ $('#lkMail').addEventListener('click',e=>{e.preventDefault();md.classList.add('o
 $('#cx').addEventListener('click',()=>md.classList.remove('on'));
 (()=>{const pc=md.querySelector('.pc'),wrap=md.querySelector('.pc-wrap'),stamp=md.querySelector('.pc-stamp');
 const hide=()=>{md.classList.remove('on');wrap.style.transition='';wrap.style.transform='';wrap.style.opacity='';md.style.background='';pc.style.clipPath='';pc.style.transform=''};
-const peel=()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return hide();
- const t0=performance.now(),D=650;(function f(now){const k=Math.min((now-t0)/D,1),e=k*k*(3-2*k),c=e*200;
-  pc.style.clipPath=`polygon(0 0,${100-c}% 0,100% ${c}%,100% 100%,${Math.max(0,100-c*2)}% 100%,0 ${Math.max(0,100-c*2)}%)`.replace(/,100% \d+(\.\d+)?% ?,100% 100%/,',100% 100%');
-  pc.style.clipPath=`polygon(0 0,100% 0,100% 100%,${c}% 100%,0 ${100-c}%)`;
-  pc.style.transform=`translateY(${-e*60}px) rotate(${-e*3}deg)`;wrap.querySelector('.pc-act').style.opacity=1-e;
-  if(k<1)requestAnimationFrame(f);else{wrap.querySelector('.pc-act').style.opacity='';hide()}})(t0)};
+const peel=()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return hide();if(pc._p)return;
+ const act=wrap.querySelector('.pc-act');const f=[];for(let i=0;i<=10;i++){const t=i/10,e=t*t*(3-2*t),v=200*(1-e),
+  q=v>=100?`polygon(0 0,100% 0,100% ${v-100}%,${v-100}% 100%,0 100%)`:`polygon(0 0,${v}% 0,0 ${v}%,0 ${v}%,0 ${v}%)`;f.push({clipPath:q})}
+ pc._p=pc.animate(f,{duration:460,easing:'linear',fill:'forwards'});act.animate([{opacity:1},{opacity:0}],{duration:300,fill:'forwards'});
+ pc._p.onfinish=()=>{hide();pc._p.cancel();pc._p=null;act.getAnimations().forEach(a=>a.cancel())}};
+$('#cx').replaceWith($('#cx').cloneNode(true));$('#cx').addEventListener('click',peel);
 stamp.addEventListener('click',peel);stamp.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();peel()}});
 let y0=null,dy=0,act=false;
 wrap.addEventListener('touchstart',e=>{if(e.touches.length>1||md.scrollTop>2)return;y0=e.touches[0].clientY;dy=0;act=false},{passive:true});
