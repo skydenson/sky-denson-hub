@@ -404,6 +404,11 @@ body.curl .pcurl{width:clamp(70px,9vw,120px);height:clamp(70px,9vw,120px)}
 @media(min-width:761px){.mgrid>.mcard:nth-child(n+4){display:none}}
 .pw-all{display:flex;justify-content:flex-end;margin-top:28px}
 .pw-all .btn{background:#b08d57;border-color:#b08d57;color:#152841;font-weight:600}.pw-all .btn:hover{background:#efe4cc;border-color:#efe4cc}
+
+.tl li:has(.pport){padding-left:46px;padding-bottom:30px;min-height:52px}
+.tl li:has(.pport)::before{display:none}
+.tl .pwv.pport{position:absolute;left:2px;top:-4px;margin:0;transform:translateX(-50%)!important;z-index:2}
+.pwb:hover .pwv.pport,.pwb:focus-visible .pwv.pport{transform:translateX(-50%) scale(1.12)!important}
 </style>
 </head>
 <body>
