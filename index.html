@@ -383,7 +383,7 @@ a.pc-line:hover{color:#8a6b3c}
 <!-- HOME -->
 <main data-view="home">
   <section class="beach" aria-label="Aerial illustration of a beach: the sea with sailboats and a pier, and a sandy coastline sweeping from the lower right up to the left">
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 780" id="beachSvg" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="70 0 1460 780" id="beachSvg" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
 <defs>
 <linearGradient id="bSea" x1="0.25" y1="0" x2="0.55" y2="1">
  <stop offset="0" stop-color="#0d1f36"/><stop offset=".35" stop-color="#173459"/><stop offset=".62" stop-color="#1f4a70"/><stop offset=".8" stop-color="#2f6f8f"/><stop offset="1" stop-color="#5aa3b0"/></linearGradient>
@@ -702,7 +702,7 @@ $('#pcCopy').addEventListener('click',async e=>{const b=e.currentTarget;try{awai
 /* hero boat: follows the cursor on the water, waves and a living wake */
 (()=>{const svg=document.getElementById('beachSvg'),sec=svg&&svg.closest('.beach');if(!sec)return;
 const boat=document.getElementById('bBoat'),wk=document.getElementById('bRip');
-const W=1600,HOME=innerWidth<600?{x:1060,y:300,a:-12}:{x:1130,y:250,a:-12},S=1.15,LIFE=2.6;
+const W=1600,HOME=innerWidth<600?{x:1060,y:300,a:-12}:{x:1130,y:370,a:-12},S=1.15,LIFE=2.6;
 const shore=x=>{const t=Math.min(Math.max(x/W,0),1.05);return 520+Math.pow(t,1.35)*190+18*Math.sin(t*Math.PI*2.2+.6)};
 const CR=[...document.querySelectorAll('#bCrest path')].map(el=>{const m=el.getAttribute('d').match(/M(-?[\d.]+) (-?[\d.]+) q-?[\d.]+ -?[\d.]+ (-?[\d.]+) (-?[\d.]+)/);
   return{el,x:+m[1]+ +m[3]/2,y:+m[2]+ +m[4]/2,o:+el.getAttribute('opacity'),ox:0,oy:0,b:0}});
@@ -727,7 +727,7 @@ function aim(){
   const q=new DOMPoint(cx,cy).matrixTransform(m.inverse());
   const x=Math.min(Math.max(q.x,60),W-60);
   if(q.y>shore(x)-40){if(home){tg={x:p.x,y:p.y};home=false}return} // on the surf or sand: hold course, don't follow
-  tg={x,y:Math.max(q.y,40)};home=false}
+  const mm=svg.getScreenCTM(),vt=mm?(sec.getBoundingClientRect().top-mm.f)/mm.d:0;tg={x,y:Math.max(q.y,vt+70,40)};home=false}
 const f=n=>n.toFixed(1);
 function drawWake(now){
   trail=trail.filter(t=>now-t.t<LIFE*1000);
