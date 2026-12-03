@@ -720,7 +720,7 @@ addEventListener('hashchange',route);route();
 
 /* contact */
 const md=$('#modal');document.querySelectorAll('[data-contact]').forEach(b=>b.addEventListener('click',()=>{md.classList.add('on');$('#cx').focus()}));
-$('#lkMail').addEventListener('click',e=>{if(matchMedia('(max-width:700px)').matches){e.preventDefault();md.classList.add('on');$('#cx').focus()}});
+$('#lkMail').addEventListener('click',e=>{e.preventDefault();md.classList.add('on');$('#cx').focus()});
 $('#cx').addEventListener('click',()=>md.classList.remove('on'));md.addEventListener('click',e=>{if(e.target===md)md.classList.remove('on')});
 addEventListener('keydown',e=>{if(e.key==='Escape')md.classList.remove('on')});
 $('#pcCopy').addEventListener('click',async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText('bskydenson@gmail.com');b.textContent='Copied'}catch{b.textContent='bskydenson@gmail.com'}setTimeout(()=>b.textContent='Copy email',1800)});
