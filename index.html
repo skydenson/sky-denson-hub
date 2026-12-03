@@ -889,6 +889,7 @@ document.querySelector('.backp')?.addEventListener('click',e=>{
     shade.remove();wrap.remove()})(t0);
 });
 
+document.addEventListener('click',e=>{const l=e.target.closest&&e.target.closest('a[target="_blank"]');if(l&&e.detail>0)setTimeout(()=>l.blur(),0)});
 /* project work: each entry opens a nautical dialog with its embedded work */
 (()=>{const dlg=document.getElementById('pw');if(!dlg)return;
 const soon=(t,sub)=>`<div class="pw-soon"><svg viewBox="-40 -40 80 80"><circle r="34" fill="none" stroke="#b08d57" stroke-width="1.6"/><circle r="28" fill="none" stroke="#b08d57" stroke-width=".7"/><g transform="rotate(35)"><path d="M0 -26 L5 0 L0 26 L-5 0Z" fill="#c6dcf6"/><path d="M0 -26 L5 0 L-5 0Z" fill="#b08d57"/></g><circle r="2.5" fill="#efe4cc"/></svg><b>${t}</b><small>${sub}</small></div>`;
