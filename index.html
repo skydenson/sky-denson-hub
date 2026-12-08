@@ -520,6 +520,18 @@ body.curl .pcurl{width:clamp(70px,9vw,120px);height:clamp(70px,9vw,120px)}
 @media(prefers-reduced-motion:reduce){.ph-imgs img{transition:opacity .3s}.ph-prog.run{animation-duration:6s}}
 .ph-rope{height:6px;margin:0 0 clamp(8px,1.5vw,16px);background:repeating-linear-gradient(-58deg,var(--brass) 0 3px,var(--brassd) 3px 4px,transparent 4px 5px);border-radius:3px;opacity:.85;position:relative}
 .ph-rope::before,.ph-rope::after{content:"";position:absolute;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;border:1.5px solid var(--brass);background:var(--sand)}.ph-rope::before{left:-2px}.ph-rope::after{right:-2px}
+
+.bar{position:sticky}
+.bar-t{position:absolute;left:50%;top:50%;transform:translate(-50%,-30%);font:500 clamp(22px,2.2vw,30px)/1 Fraunces,Georgia,serif;color:light-dark(#1f3a5f,#c6dcf6);white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .35s,transform .35s}
+.bar-t.on{opacity:1;transform:translate(-50%,-50%)}
+@media(min-width:700px){.band-proj .sec-h{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
+@media(max-width:699px){.bar-t{display:none}}
+@media(min-width:700px){.band-proj{padding-top:var(--wg)!important}.band-proj .phole{margin-top:0}}
+
+.tnav a[href="#home"]{transition:opacity .3s,color .25s,background-size .3s}
+.bar.sp .tnav a[href="#home"]{opacity:0;pointer-events:none}
+.bar-t{padding:6px 0;background:linear-gradient(var(--brass),var(--brass)) 50% 100%/0 2px no-repeat;transition:opacity .35s,transform .35s,background-size .4s .1s}
+.bar-t.on{background-size:100% 2px}
 </style>
 </head>
 <body>
@@ -536,6 +548,7 @@ body.curl .pcurl{width:clamp(70px,9vw,120px);height:clamp(70px,9vw,120px)}
 
 <div class="bar">
   <a class="mark" href="#home"><svg class="anc" width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><use href="#anchor" style="--a:var(--pri)"/></svg>Sky Denson</a>
+  <span class="bar-t" id="barT" aria-hidden="true">Selected Projects</span>
   <nav class="tnav" id="nav" aria-label="Main"><a href="#home">Portfolio</a><a href="#resume">Resume</a></nav>
 </div>
 
@@ -801,8 +814,8 @@ const $=s=>document.querySelector(s);
 const P=[
  {id:'galveston-2050',img:'g50-2050.jpg',ba:1,sub:'Build Your Seawall, a community 3D visualizer',pw:'g50',w:'g50',t:'Galveston 2050',k:'Civic plan · Website · 3D tool',c:'Plan',pl:'Galveston, Texas',s:'In progress',u:'https://galveston2050.com',d:'A master plan and manifesto for the island. Its website opens with chapter one: build your own Seawall in 3D.'},
  {id:'galveston-online',img:'go-city.jpg',sub:'Downtown Galveston in 3D, in your browser',pw:'go',w:'go',t:'Galveston Online',k:'Browser game · 3D model',c:'Game',pl:'Galveston, Texas',s:'Live',u:'https://galveston.online',d:'Downtown Galveston in 3D. Fly over the island, inspect any building, then explore at street level.'},
- {id:'human-scaled',img:'hs-hero.jpg',sub:'A resource hub for walkable, beautiful towns',pw:'hs',w:'hs',t:'Human Scaled',k:'Resource Hub · Content Creation',c:'Hub',pl:'Worldwide',s:'Live',u:'https://humanscaled.org',d:'Educational content connecting viewers to a hub of organizations, places, and a glossary for people who want walkable, beautiful, financially strong towns.'},
- {id:'contacts',img:'ct-feature.jpg',bar:'contacts-by-sky',sub:'Contacts sorted by places and circles',pw:'ct',w:'ct',t:'Contacts',u:'https://skydenson.github.io/contacts-by-sky',k:'Mobile app',c:'App',pl:'Worldwide',s:'In progress',d:'A new Contacts app which helps sort your contacts by an Atlas of places, an Orbit of your circles, and a built in CRM, all synced with Google.'},
+ {id:'human-scaled',img:'hs-hero2.jpg',mimg:'hs-mob.jpg',sub:'A resource hub for walkable, beautiful towns',pw:'hs',w:'hs',t:'Human Scaled',k:'Resource Hub · Content Creation',c:'Hub',pl:'Worldwide',s:'Live',u:'https://humanscaled.org',d:'Educational content connecting viewers to a hub of organizations, places, and a glossary for people who want walkable, beautiful, financially strong towns.'},
+ {id:'contacts',img:'ct-feature.jpg',mimg:'ct-mob.jpg',bar:'contacts-by-sky',sub:'Contacts sorted by places and circles',pw:'ct',w:'ct',t:'Contacts',u:'https://skydenson.github.io/contacts-by-sky',k:'Mobile app',c:'App',pl:'Worldwide',s:'In progress',d:'A new Contacts app which helps sort your contacts by an Atlas of places, an Orbit of your circles, and a built in CRM, all synced with Google.'},
  {id:'travel-atlas',img:'ta-card.jpg',bar:'travel-atlas',sub:'A travel log turned into an atlas',pw:'ta',w:'ta',t:'Travel Atlas',u:'https://skydenson.github.io/travel-atlas',k:'Mobile app · Data visualization',c:'App',pl:'Worldwide',s:'In progress',d:'Turning a user&#39;s travel log into a full atlas: a globe of routes, data visualizers, and a stamp book of every country.'},
  {id:'project-3500',img:'p3500-card.jpg',bar:'citymakerscollective.org',sub:'Hand drawn affordable housing infill',pw:'citymakers',w:'p35',t:'INTBAU Summer Studio · Project 3500',k:'Design studio · Hand drawing',c:'Studio',pl:'Charleston, South Carolina',s:'Complete',u:'https://drive.google.com/file/d/1vZQGnY1oSgrimWieugXWHnqOY2gQ6Xk0/view?usp=sharing',d:'Hand drawn infill proposals for affordable housing beside Charleston&#39;s historic core, presented to a jury from the City of Charleston, CNU and DPZ.'},
  {id:'bofa',img:'bofa-courtyard.jpg',bar:'bankofamerica.com',sub:'Second place senior living LIHTC proposal',pw:'bofa',w:'bofa',t:'Bank of America Affordable Housing Competition',k:'Competition · 2nd Place',c:'Competition',pl:'Las Vegas, Nevada',s:'Complete',u:'https://drive.google.com/file/d/1aNihC_FmxgxdE4JnY6f_O0DDoqKPJJYm/view?usp=drivesdk',d:'A 50 page LIHTC proposal, presentation and pro forma for senior living, easing affordability pressure in Las Vegas.'}
@@ -860,9 +873,13 @@ document.addEventListener('pointermove',e=>{if(!d)return;px=e.clientX;if(Math.ab
 const end=()=>{if(d&&moved){const c=ev=>{ev.stopPropagation();ev.preventDefault()};document.addEventListener('click',c,{capture:true,once:true});setTimeout(()=>document.removeEventListener('click',c,{capture:true}),300)}d=null};
 document.addEventListener('pointerup',end);document.addEventListener('pointercancel',()=>{d=null});})();
 window.P=P;$('#rows').innerHTML=P.map(cardHTML).join('');
+(()=>{const t=document.getElementById('barT'),n=document.querySelector('.band-links .naut')||document.querySelector('.naut'),bar=document.querySelector('.bar');if(!t||!n)return;
+const up=()=>{const home=!!n.offsetParent&&!(location.hash||'#home').match(/resume|archive/);const past=n.getBoundingClientRect().bottom<bar.getBoundingClientRect().bottom;const on=home&&past&&innerWidth>=700;t.classList.toggle('on',on);bar.classList.toggle('sp',on)};
+addEventListener('scroll',up,{passive:true});addEventListener('hashchange',()=>setTimeout(up,50));addEventListener('resize',up);up()})();
+
 (()=>{const P=window.P;if(!P||!document.getElementById('phole'))return;const L=P.filter(p=>p.pw);
 const imgs=document.getElementById('phImgs'),dots=document.getElementById('phDots'),prog=document.getElementById('phProg'),prog2=document.getElementById('phProg2'),t=document.getElementById('phT'),k=document.getElementById('phK'),cap=document.querySelector('.ph-cap'),win=document.getElementById('phWin');
-imgs.innerHTML=L.map(p=>`<img src="shots/${p.ba?'g50-2050.jpg':p.img}" alt="" loading="lazy"${p.pos?` style="object-position:${p.pos}"`:''}>`).join('');
+const mob=matchMedia('(max-width:700px)').matches;imgs.innerHTML=L.map(p=>`<img src="shots/${p.ba?'g50-2050.jpg':(mob&&p.mimg)||p.img}" alt="" loading="lazy"${p.pos?` style="object-position:${p.pos}"`:''}>`).join('');
 dots.innerHTML=L.map((p,i)=>`<button type="button" role="tab" aria-label="${p.t}"></button>`).join('');
 const I=[...imgs.children],D=[...dots.children];let i=-1,tm=0;
 const ring=()=>{if(!win.clientWidth)return;const sv=document.getElementById('phRing'),w=win.clientWidth,h=win.clientHeight,fr=win.querySelector('.ph-frame'),R=parseFloat(getComputedStyle(fr).borderTopLeftRadius)+parseFloat(getComputedStyle(win).paddingLeft)-2,a=2,b=w-2,c=h-2,r=Math.min(R,(h-4)/2);
@@ -898,7 +915,7 @@ $('#idx').innerHTML=IDX.map(r=>`<tr><td>${r.u?`<a href="${r.u}" target="_blank" 
 document.querySelectorAll('.anc').forEach(s=>{s.closest('a').addEventListener('click',e=>{const onResume=location.hash==='#resume';if(onResume)e.preventDefault();s.classList.remove('drop');void s.getBoundingClientRect();s.classList.add('drop');window.__dipT=performance.now();if(onResume){setTimeout(rollUpResume,180);return}if(!location.hash||location.hash==='#home')setTimeout(()=>window.scrollTo({top:0,behavior:'smooth'}),350)});s.addEventListener('animationend',()=>s.classList.remove('drop'))});
 /* routing */
 const views=[...document.querySelectorAll('[data-view]')];
-function route(){const h=location.hash.slice(1)||'home';const v=views.some(x=>x.dataset.view===h)?h:'home';views.forEach(x=>x.classList.toggle('on',x.dataset.view===v));document.querySelectorAll('#nav a').forEach(a=>a.getAttribute('href')==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));document.body.classList.remove('peek');window.scrollTo(0,0);}
+function route(){const h=location.hash.slice(1)||'home';const v=views.some(x=>x.dataset.view===h)?h:'home';views.forEach(x=>x.classList.toggle('on',x.dataset.view===v));document.querySelectorAll('#nav a').forEach(a=>a.getAttribute('href')==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));document.body.classList.remove('peek');if(window.__toProj&&v==='home'){window.__toProj=false;const n=document.querySelector('.band-links .naut'),b=document.querySelector('.bar');window.scrollTo(0,n?n.getBoundingClientRect().bottom+scrollY-b.offsetHeight+2:0)}else window.scrollTo(0,0);}
 addEventListener('hashchange',route);route();
 
 /* contact */
@@ -1129,7 +1146,7 @@ function close(){if(dlg.hidden||dlg.classList.contains('out'))return;
   dlg.classList.add('out');setTimeout(()=>{rope.remove();done()},560)}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-pw]');if(b&&(!b.closest('#pw')||b.closest('.pw-more'))){e.preventDefault();open(b.dataset.pw)}});
 dlg.querySelector('.pw-x').addEventListener('click',close);
-document.querySelector('.tnav a[href="#home"]')?.addEventListener('click',e=>{if(location.hash==='#resume'){e.preventDefault();document.querySelector('.bar .mark').click()}});
+document.querySelector('.tnav a[href="#home"]')?.addEventListener('click',e=>{if(location.hash==='#resume'){e.preventDefault();window.__toProj=true;document.querySelector('.bar .mark').click()}});
 document.getElementById('pwAll').addEventListener('click',()=>{last=null;close();setTimeout(()=>{const r=document.getElementById('rows');if(r){const y=r.getBoundingClientRect().top+scrollY-140;scrollTo({top:y,behavior:'smooth'})}},600)});
 (()=>{const card=dlg.querySelector('.pw-card');let y0=null,dy=0,act=false;
 const reset=()=>{card.style.transition='transform .3s cubic-bezier(.2,.8,.3,1)';card.style.transform='';dlg.style.background='';setTimeout(()=>{card.style.transition=''},320)};
